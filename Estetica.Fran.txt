@@ -1,1800 +1,1939 @@
-<!DOCTYPE html>
-<!--
-  ESTÉTICA FRANCIELI — SITE ESTÁTICO COMPLETO (sem Base44)
-  Como usar:
-  1. Salve este arquivo com o nome  index.html
-  2. Publique em qualquer hospedagem (Hostinger, Netlify, Vercel, GitHub Pages, cPanel...)
-  3. Não precisa de instalação, banco de dados ou programação.
-
-  O que existe nesta versão: todo o site visual (início, tratamentos, pacote,
-  sobre, fidelidade, contato, rodapé), menu no celular, animações de entrada,
-  botão flutuante do WhatsApp e formulário que envia o pedido direto para o WhatsApp.
-  O que NÃO existe aqui: chat com IA, área da cliente, painel da clínica e
-  armazenamento de contatos no banco (essas partes precisam de um servidor).
--->
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Estética Francieli | Realce sua beleza natural</title>
-    <meta
-      name="description"
-      content="Clínica de estética avançada em São Paulo: tratamentos faciais e corporais personalizados, com avaliação individual e cuidado em cada detalhe."
-    />
-    <meta property="og:title" content="Estética Francieli | Realce sua beleza natural" />
-    <meta property="og:description" content="Agende sua avaliação personalizada e transforme sua autoestima." />
-    <meta property="og:type" content="website" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <style>
-      :root {
-        --porcelana: #f7f0ec;
-        --wine: #3b1f25;
-        --wine-2: #4d2a32;
-        --wine-3: #5a3840;
-        --champagne: #b8925a;
-        --blush: #ebd5d0;
-        --line: #dcc6bf;
-        --muted: #7a5a60;
-        --cream: #fffbf8;
-        --rose-muted: #c9aeb0;
-        --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-        --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background: var(--porcelana);
-        color: var(--wine);
-        font-family: var(--sans);
-        font-size: 16px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-
-      body.no-scroll {
-        overflow: hidden;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button,
-      input,
-      select,
-      textarea {
-        font: inherit;
-        color: inherit;
-      }
-
-      h1,
-      h2,
-      h3 {
-        font-family: var(--serif);
-        font-weight: 300;
-        letter-spacing: -0.01em;
-        line-height: 1.03;
-        margin: 0;
-      }
-
-      em {
-        font-style: italic;
-        color: var(--champagne);
-      }
-
-      .wrap {
-        max-width: 1300px;
-        margin: 0 auto;
-        padding: 0 clamp(1.25rem, 4vw, 4rem);
-      }
-
-      .wrap-wide {
-        max-width: 1400px;
-      }
-
-      .section {
-        padding: clamp(5rem, 10vw, 9rem) 0;
-      }
-
-      .eyebrow {
-        font-size: 0.7rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--muted);
-        margin: 0;
-      }
-
-      .lead {
-        margin: 1.4rem 0 0;
-        max-width: 46ch;
-        font-size: 0.95rem;
-        line-height: 1.65;
-        color: var(--muted);
-      }
-
-      /* ---------- botões ---------- */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        height: 52px;
-        padding: 0 2rem;
-        border: 0;
-        border-radius: 999px;
-        font-family: var(--sans);
-        font-size: 0.85rem;
-        font-weight: 500;
-        cursor: pointer;
-        transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-      }
-
-      .btn-dark {
-        background: var(--wine);
-        color: var(--porcelana);
-      }
-
-      .btn-dark:hover {
-        background: var(--wine-2);
-        transform: translateY(-2px);
-      }
-
-      .btn-outline {
-        border: 1px solid rgba(59, 31, 37, 0.25);
-        color: var(--wine);
-      }
-
-      .btn-outline:hover {
-        border-color: var(--wine);
-      }
-
-      .link-underline {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding-bottom: 0.25rem;
-        border-bottom: 1px solid var(--champagne);
-        font-size: 0.85rem;
-        font-weight: 500;
-        color: var(--wine);
-        transition: color 0.3s ease;
-      }
-
-      .link-underline:hover {
-        color: var(--champagne);
-      }
-
-      /* ---------- header ---------- */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        border-bottom: 1px solid transparent;
-        transition: background 0.3s ease, border-color 0.3s ease;
-      }
-
-      .site-header.scrolled {
-        background: rgba(247, 240, 236, 0.92);
-        border-bottom-color: var(--line);
-        backdrop-filter: blur(10px);
-      }
-
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        height: 80px;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-family: var(--serif);
-        font-size: 1.45rem;
-        font-weight: 500;
-        line-height: 1;
-      }
-
-      .diamond {
-        width: 6px;
-        height: 6px;
-        background: var(--champagne);
-        transform: rotate(45deg);
-        flex: none;
-      }
-
-      .nav {
-        display: none;
-        align-items: center;
-        gap: 1.6rem;
-      }
-
-      .nav a {
-        font-size: 0.8rem;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-        transition: color 0.25s ease;
-      }
-
-      .nav a:hover {
-        color: var(--wine);
-      }
-
-      .nav .btn {
-        height: 38px;
-        padding: 0 1.35rem;
-        border: 1px solid rgba(59, 31, 37, 0.25);
-        font-size: 0.8rem;
-        color: var(--wine);
-      }
-
-      .nav .btn:hover {
-        background: var(--wine);
-        color: var(--porcelana);
-      }
-
-      .header-actions {
-        display: none;
-        align-items: center;
-        gap: 1.6rem;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-        padding: 0.5rem;
-        background: none;
-        border: 0;
-        cursor: pointer;
-      }
-
-      .menu-toggle svg {
-        width: 24px;
-        height: 24px;
-        stroke: var(--wine);
-        stroke-width: 1.5;
-        fill: none;
-      }
-
-      /* ---------- menu mobile ---------- */
-      .mobile-menu {
-        position: fixed;
-        inset: 0;
-        z-index: 120;
-        display: none;
-        flex-direction: column;
-        padding: 1.5rem 1.5rem 2.5rem;
-        background: var(--wine);
-        color: var(--porcelana);
-      }
-
-      .mobile-menu.open {
-        display: flex;
-      }
-
-      .mobile-menu-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .mobile-menu .brand {
-        font-size: 1.3rem;
-      }
-
-      .mobile-menu .close-btn {
-        padding: 0.25rem;
-        background: none;
-        border: 0;
-        cursor: pointer;
-      }
-
-      .mobile-menu .close-btn svg {
-        width: 24px;
-        height: 24px;
-        stroke: var(--porcelana);
-        stroke-width: 1.5;
-        fill: none;
-      }
-
-      .mobile-menu ul {
-        list-style: none;
-        margin: 3rem 0 0;
-        padding: 0;
-      }
-
-      .mobile-menu li {
-        border-bottom: 1px solid rgba(247, 240, 236, 0.15);
-      }
-
-      .mobile-menu li a {
-        display: block;
-        padding: 1rem 0;
-        font-family: var(--serif);
-        font-size: 2rem;
-        font-weight: 300;
-        line-height: 1.15;
-      }
-
-      .mobile-menu-foot {
-        margin-top: auto;
-        display: grid;
-        gap: 0.75rem;
-        padding-top: 2rem;
-      }
-
-      .mobile-menu-foot .btn-light {
-        background: var(--porcelana);
-        color: var(--wine);
-      }
-
-      .mobile-menu-foot .btn-ghost {
-        border: 1px solid rgba(247, 240, 236, 0.35);
-        color: var(--porcelana);
-      }
-
-      /* ---------- hero ---------- */
-      .hero-grid {
-        display: grid;
-        align-items: center;
-        gap: 3.5rem;
-        padding-top: 2rem;
-        padding-bottom: 5rem;
-      }
-
-      .hero h1 {
-        margin-top: 1.5rem;
-        font-size: clamp(2.5rem, 10vw, 4.6rem);
-        line-height: 0.98;
-      }
-
-      .hero p.hero-text {
-        margin-top: 1.75rem;
-        max-width: 42ch;
-        font-size: 1rem;
-        line-height: 1.65;
-        color: var(--muted);
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        margin-top: 2.5rem;
-      }
-
-      .hero-figure {
-        position: relative;
-        margin: 0 auto;
-        width: 100%;
-        max-width: 520px;
-      }
-
-      .hero-figure img {
-        width: 100%;
-        height: 420px;
-        object-fit: cover;
-        border-radius: 999px 999px 24px 24px;
-      }
-
-      .rating-badge {
-        position: absolute;
-        left: 0;
-        bottom: 2rem;
-        display: grid;
-        place-items: center;
-        width: 96px;
-        height: 96px;
-        border: 1px solid var(--champagne);
-        border-radius: 50%;
-        background: var(--porcelana);
-        text-align: center;
-      }
-
-      .rating-badge strong {
-        display: block;
-        font-family: var(--serif);
-        font-size: 1.9rem;
-        font-weight: 400;
-        line-height: 1;
-      }
-
-      .rating-badge span {
-        display: block;
-        margin-top: 0.25rem;
-        font-size: 0.55rem;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: var(--muted);
-      }
-
-      .rating-badge small {
-        display: block;
-        font-size: 0.5rem;
-        color: var(--muted);
-      }
-
-      /* ---------- tratamentos ---------- */
-      .services-head {
-        max-width: 60ch;
-      }
-
-      .services-head h2 {
-        margin-top: 1rem;
-        max-width: 18ch;
-        font-size: clamp(2.1rem, 7vw, 3.75rem);
-      }
-
-      .services-rule {
-        height: 1px;
-        width: 100%;
-        margin-top: 2.5rem;
-        background: var(--line);
-      }
-
-      .services-grid {
-        display: grid;
-        gap: 3.5rem;
-        margin-top: 3rem;
-      }
-
-      .treatment img {
-        width: 100%;
-        height: 300px;
-        object-fit: cover;
-        border-radius: 999px 999px 24px 24px;
-      }
-
-      .treatment h3 {
-        margin-top: 1.5rem;
-        font-size: 1.7rem;
-        font-weight: 500;
-      }
-
-      .treatment p {
-        margin: 0.5rem 0 0;
-        font-size: 0.9rem;
-        line-height: 1.65;
-        color: var(--muted);
-      }
-
-      .treatment .price-note {
-        margin-top: 1.25rem;
-        font-size: 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--champagne);
-      }
-
-      .treatment .treatment-link {
-        display: inline-flex;
-        gap: 0.35rem;
-        margin-top: 0.75rem;
-        padding-bottom: 0.25rem;
-        border-bottom: 1px solid var(--line);
-        font-size: 0.8rem;
-        font-weight: 500;
-        transition: color 0.25s ease, border-color 0.25s ease;
-      }
-
-      .treatment .treatment-link:hover {
-        color: var(--champagne);
-        border-color: var(--champagne);
-      }
-
-      /* ---------- pacote ---------- */
-      .package {
-        border-top: 1px solid rgba(59, 31, 37, 0.15);
-        border-bottom: 1px solid rgba(59, 31, 37, 0.15);
-        background: var(--blush);
-        padding: clamp(4rem, 9vw, 7rem) 0;
-      }
-
-      .package-inner {
-        display: flex;
-        flex-direction: column;
-        gap: 2.25rem;
-      }
-
-      .package h2 {
-        margin-top: 1rem;
-        max-width: 22ch;
-        font-size: clamp(2rem, 6.5vw, 3.8rem);
-        line-height: 1.02;
-      }
-
-      .package p {
-        margin: 1.25rem 0 0;
-        max-width: 46ch;
-        font-size: 0.92rem;
-        line-height: 1.65;
-        color: var(--muted);
-      }
-
-      .package-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      /* ---------- sobre ---------- */
-      .about {
-        background: var(--blush);
-      }
-
-      .about-grid {
-        display: grid;
-        align-items: center;
-        gap: 3rem;
-      }
-
-      .about-figure {
-        margin: 0;
-      }
-
-      .about-figure img {
-        width: 100%;
-        height: 340px;
-        object-fit: cover;
-        border-radius: 999px 999px 24px 24px;
-      }
-
-      .about h2 {
-        margin-top: 1rem;
-        font-size: clamp(2rem, 6.5vw, 3.4rem);
-      }
-
-      .about p {
-        margin: 1.5rem 0 0;
-        max-width: 44ch;
-        font-size: 0.95rem;
-        line-height: 1.65;
-        color: rgba(59, 31, 37, 0.85);
-      }
-
-      .stats {
-        display: grid;
-        gap: 2rem;
-        margin-top: 2.5rem;
-      }
-
-      .stat {
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--champagne);
-      }
-
-      .stat strong {
-        display: block;
-        font-family: var(--serif);
-        font-size: clamp(2.4rem, 6vw, 3.2rem);
-        font-weight: 300;
-        line-height: 1;
-      }
-
-      .stat span {
-        display: block;
-        margin-top: 0.5rem;
-        font-size: 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        line-height: 1.6;
-        color: var(--muted);
-      }
-
-      /* ---------- fidelidade ---------- */
-      .loyalty {
-        background: var(--wine);
-        color: var(--porcelana);
-      }
-
-      .loyalty-grid {
-        display: grid;
-        gap: 3.5rem;
-      }
-
-      .loyalty .eyebrow {
-        color: var(--champagne);
-      }
-
-      .loyalty h2 {
-        margin-top: 1rem;
-        font-size: clamp(2rem, 6.5vw, 3.4rem);
-      }
-
-      .loyalty > .wrap > .loyalty-grid > div > p.intro {
-        margin: 1.25rem 0 0;
-        max-width: 42ch;
-        font-size: 0.92rem;
-        line-height: 1.65;
-        color: var(--rose-muted);
-      }
-
-      .rules {
-        list-style: none;
-        margin: 2.5rem 0 0;
-        padding: 0;
-      }
-
-      .rules li {
-        display: flex;
-        gap: 1.25rem;
-        padding: 1.25rem 0;
-        border-top: 1px solid rgba(247, 240, 236, 0.2);
-      }
-
-      .rules li:last-child {
-        border-bottom: 1px solid rgba(247, 240, 236, 0.2);
-      }
-
-      .rules .num {
-        font-family: var(--serif);
-        font-size: 1.6rem;
-        font-style: italic;
-        line-height: 1;
-        color: var(--champagne);
-      }
-
-      .rules h3 {
-        font-size: 1.2rem;
-        font-weight: 500;
-        line-height: 1.2;
-      }
-
-      .rules b {
-        display: block;
-        margin-top: 0.25rem;
-        font-size: 0.6rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--champagne);
-      }
-
-      .rules p {
-        margin: 0.5rem 0 0;
-        font-size: 0.88rem;
-        line-height: 1.6;
-        color: var(--rose-muted);
-      }
-
-      .btn-ghost-light {
-        margin-top: 2.25rem;
-        border: 1px solid rgba(247, 240, 236, 0.35);
-        color: var(--porcelana);
-      }
-
-      .btn-ghost-light:hover {
-        border-color: var(--champagne);
-        color: var(--champagne);
-      }
-
-      .loyalty-card {
-        padding: 1.5rem;
-        border-radius: 28px;
-        background: var(--blush);
-        color: var(--wine);
-        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45);
-      }
-
-      .loyalty-card-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-
-      .loyalty-card-head h3 {
-        font-size: 1.6rem;
-        font-weight: 500;
-      }
-
-      .loyalty-card-head small {
-        font-size: 0.58rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--muted);
-      }
-
-      .stamps {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        justify-items: center;
-        gap: 0.75rem;
-        margin-top: 1.75rem;
-      }
-
-      .stamp {
-        display: grid;
-        place-items: center;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        border: 1px solid var(--line);
-        font-size: 0.7rem;
-        color: var(--muted);
-      }
-
-      .stamp.filled {
-        border-color: var(--champagne);
-        background: var(--champagne);
-        color: var(--porcelana);
-        font-size: 0.9rem;
-      }
-
-      .loyalty-card p {
-        margin: 1.75rem 0 0;
-        font-size: 0.85rem;
-        line-height: 1.65;
-        color: var(--muted);
-      }
-
-      .quote {
-        max-width: 46rem;
-        margin: 5rem auto 0;
-        text-align: center;
-      }
-
-      .quote p {
-        font-family: var(--serif);
-        font-size: clamp(1.4rem, 4vw, 2rem);
-        font-weight: 300;
-        font-style: italic;
-        line-height: 1.35;
-      }
-
-      .quote cite {
-        display: block;
-        margin-top: 1rem;
-        font-size: 0.62rem;
-        font-style: normal;
-        text-transform: uppercase;
-        letter-spacing: 0.18em;
-        color: var(--rose-muted);
-      }
-
-      /* ---------- contato ---------- */
-      .contact-grid {
-        display: grid;
-        gap: 3.5rem;
-      }
-
-      .contact h2 {
-        margin-top: 1rem;
-        font-size: clamp(2rem, 6.5vw, 3.4rem);
-      }
-
-      .contact dl {
-        margin: 2.5rem 0 0;
-      }
-
-      .contact dl > div {
-        padding: 1.25rem 0;
-        border-top: 1px solid var(--line);
-      }
-
-      .contact dl > div:last-child {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .contact dt {
-        font-size: 0.62rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--muted);
-      }
-
-      .contact dd {
-        margin: 0.35rem 0 0;
-        font-family: var(--serif);
-        font-size: clamp(1.2rem, 2.4vw, 1.7rem);
-        line-height: 1.25;
-        word-break: break-word;
-      }
-
-      .contact dd a {
-        transition: color 0.25s ease;
-      }
-
-      .contact dd a:hover {
-        color: var(--champagne);
-      }
-
-      form {
-        display: grid;
-        gap: 1.5rem;
-      }
-
-      .field label {
-        display: block;
-        margin-bottom: 0.35rem;
-        font-size: 0.62rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--muted);
-      }
-
-      .field input,
-      .field select,
-      .field textarea {
-        width: 100%;
-        padding: 0.75rem 0;
-        border: 0;
-        border-bottom: 1px solid var(--line);
-        border-radius: 0;
-        background: transparent;
-        font-size: 1rem;
-        outline: none;
-        transition: border-color 0.25s ease;
-      }
-
-      .field input::placeholder,
-      .field textarea::placeholder {
-        color: #a98e8e;
-      }
-
-      .field input:focus,
-      .field select:focus,
-      .field textarea:focus {
-        border-bottom-color: var(--champagne);
-      }
-
-      .field textarea {
-        resize: none;
-      }
-
-      .field .hint {
-        margin: 0.5rem 0 0;
-        font-size: 0.75rem;
-        color: var(--muted);
-      }
-
-      form .btn {
-        width: 100%;
-        margin-top: 0.5rem;
-      }
-
-      .form-status {
-        min-height: 1.4em;
-        margin: 0;
-        font-size: 0.85rem;
-        line-height: 1.5;
-        color: var(--muted);
-      }
-
-      .form-status.error {
-        color: #8c3b44;
-      }
-
-      .form-status a {
-        font-weight: 500;
-        color: var(--champagne);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-
-      /* ---------- footer ---------- */
-      .site-footer {
-        overflow: hidden;
-        background: var(--wine);
-        color: var(--porcelana);
-        padding-top: clamp(3rem, 7vw, 5rem);
-      }
-
-      .footer-grid {
-        display: grid;
-        gap: 2.5rem;
-      }
-
-      .footer-brand {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-family: var(--serif);
-        font-size: 1.5rem;
-        font-weight: 500;
-      }
-
-      .footer-about {
-        margin: 1rem 0 0;
-        max-width: 36ch;
-        font-size: 0.85rem;
-        line-height: 1.7;
-        color: rgba(247, 240, 236, 0.8);
-      }
-
-      .footer-label {
-        margin: 0;
-        font-size: 0.6rem;
-        text-transform: uppercase;
-        letter-spacing: 0.16em;
-        color: var(--champagne);
-      }
-
-      .footer-list {
-        list-style: none;
-        margin: 1rem 0 0;
-        padding: 0;
-        display: grid;
-        gap: 0.5rem;
-        font-size: 0.85rem;
-        line-height: 1.6;
-        color: rgba(247, 240, 236, 0.8);
-      }
-
-      .footer-list a {
-        transition: color 0.25s ease;
-      }
-
-      .footer-list a:hover {
-        color: var(--champagne);
-      }
-
-      .wordmark {
-        margin: 3.5rem 0 0;
-        font-family: var(--serif);
-        font-size: clamp(2.6rem, 13vw, 10rem);
-        font-weight: 300;
-        line-height: 0.8;
-        letter-spacing: -0.02em;
-        color: var(--wine-3);
-        white-space: nowrap;
-        user-select: none;
-      }
-
-      .copyright {
-        margin: 0;
-        padding: 1.5rem 0;
-        border-top: 1px solid rgba(247, 240, 236, 0.12);
-        font-size: 0.7rem;
-        color: var(--rose-muted);
-      }
-
-      /* ---------- whatsapp flutuante ---------- */
-      .wa-float {
-        position: fixed;
-        right: 1.25rem;
-        bottom: 1.25rem;
-        z-index: 90;
-        display: grid;
-        place-items: center;
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        background: var(--wine);
-        color: var(--porcelana);
-        box-shadow: 0 16px 30px -12px rgba(59, 31, 37, 0.6);
-        transition: background 0.3s ease, transform 0.3s ease;
-      }
-
-      .wa-float:hover {
-        background: var(--champagne);
-        transform: translateY(-2px);
-      }
-
-      .wa-float svg {
-        width: 26px;
-        height: 26px;
-        fill: currentColor;
-      }
-
-      /* ---------- animação de entrada ---------- */
-      .reveal {
-        opacity: 0;
-        transform: translateY(24px);
-        transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .reveal.is-visible {
-        opacity: 1;
-        transform: none;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        .reveal {
-          opacity: 1;
-          transform: none;
-          transition: none;
-        }
-      }
-
-      /* ---------- telas maiores ---------- */
-      @media (min-width: 640px) {
-        .hero-figure img {
-          height: 560px;
-        }
-
-        .hero-actions {
-          flex-direction: row;
-          align-items: center;
-          gap: 2rem;
-        }
-
-        .hero-actions .link-underline {
-          align-self: center;
-        }
-
-        .rating-badge {
-          left: -2rem;
-          width: 124px;
-          height: 124px;
-        }
-
-        .rating-badge strong {
-          font-size: 2.5rem;
-        }
-
-        .rating-badge span {
-          font-size: 0.6rem;
-        }
-
-        .rating-badge small {
-          font-size: 0.58rem;
-        }
-
-        .services-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        .treatment img {
-          height: 360px;
-        }
-
-        .package-actions {
-          flex-direction: row;
-          align-items: center;
-        }
-
-        .package-actions .btn {
-          width: auto;
-        }
-
-        .about-figure img {
-          height: 460px;
-        }
-
-        .stats {
-          grid-template-columns: repeat(3, 1fr);
-        }
-
-        .loyalty-card {
-          padding: 2.5rem;
-        }
-
-        .stamp {
-          width: 48px;
-          height: 48px;
-        }
-
-        .footer-grid {
-          grid-template-columns: repeat(2, 1fr);
-        }
-
-        form .btn {
-          width: auto;
-          justify-self: start;
-          padding: 0 3rem;
-        }
-      }
-
-      @media (min-width: 1024px) {
-        .nav,
-        .header-actions {
-          display: flex;
-        }
-
-        .menu-toggle {
-          display: none;
-        }
-
-        .hero-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 2.5rem;
-          padding-top: 3.5rem;
-          padding-bottom: 7rem;
-        }
-
-        .hero-figure {
-          max-width: none;
-        }
-
-        .services-grid {
-          grid-template-columns: repeat(3, 1fr);
-          column-gap: 2rem;
-          row-gap: 5rem;
-        }
-
-        .services-grid > :nth-child(3n + 2) {
-          margin-top: 4rem;
-        }
-
-        .package-inner {
-          flex-direction: row;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 3.5rem;
-        }
-
-        .about-grid {
-          grid-template-columns: 1fr 1fr;
-          gap: 2rem;
-        }
-
-        .about-copy {
-          padding-left: 8%;
-        }
-
-        .loyalty-grid {
-          grid-template-columns: 5fr 7fr;
-          gap: 2.5rem;
-        }
-
-        .contact-grid {
-          grid-template-columns: 5fr 6fr;
-          gap: 2.5rem;
-        }
-
-        .contact-form-col {
-          padding-left: 8%;
-        }
-
-        .footer-grid {
-          grid-template-columns: repeat(12, 1fr);
-        }
-
-        .footer-col-1 {
-          grid-column: span 5;
-        }
-
-        .footer-col-2 {
-          grid-column: 7 / span 3;
-        }
-
-        .footer-col-3 {
-          grid-column: span 3;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- ================= HEADER ================= -->
-    <header class="site-header" id="siteHeader">
-      <div class="wrap wrap-wide header-inner">
-        <a class="brand" href="#inicio">
-          <span class="diamond" aria-hidden="true"></span>
-          Estética Francieli
-        </a>
-
-        <nav class="nav">
-          <a href="#tratamentos">Tratamentos</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#fidelidade">Fidelidade</a>
-          <a href="#contato">Contato</a>
-          <a class="btn" href="#pacote">Monte seu pacote</a>
-        </nav>
-
-        <div class="header-actions">
-          <a class="btn btn-dark" href="#contato">Agendar avaliação</a>
-        </div>
-
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- ================= MENU MOBILE ================= -->
-    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-      <div class="mobile-menu-head">
-        <span class="brand">
-          <span class="diamond" aria-hidden="true"></span>
-          Estética Francieli
-        </span>
-        <button class="close-btn" id="menuClose" aria-label="Fechar menu">
-          <svg viewBox="0 0 24 24" stroke-linecap="round" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" />
-          </svg>
-        </button>
-      </div>
-
-      <ul>
-        <li><a href="#tratamentos" data-close>Tratamentos</a></li>
-        <li><a href="#sobre" data-close>Sobre</a></li>
-        <li><a href="#fidelidade" data-close>Fidelidade</a></li>
-        <li><a href="#contato" data-close>Contato</a></li>
-        <li><a href="#pacote" data-close>Monte seu pacote</a></li>
-      </ul>
-
-      <div class="mobile-menu-foot">
-        <a class="btn btn-light" href="#contato" data-close>Agendar avaliação</a>
-        <a class="btn btn-ghost" id="menuWhats" href="#" target="_blank" rel="noreferrer">
-          Falar no WhatsApp
-        </a>
-      </div>
-    </div>
-
-    <main>
-      <!-- ================= HERO ================= -->
-      <section id="inicio">
-        <div class="wrap wrap-wide hero-grid">
-          <div class="hero">
-            <p class="eyebrow reveal">Estética avançada · São Paulo</p>
-            <h1 class="reveal">Realce sua <em>beleza natural</em> com cuidado e elegância</h1>
-            <p class="hero-text reveal">
-              Tratamentos estéticos personalizados, com tecnologia de ponta e profissionais
-              especializados. Um ambiente acolhedor para você se reconhecer no espelho.
-            </p>
-            <div class="hero-actions reveal">
-              <a class="btn btn-dark wa-link" href="#">Agendar avaliação</a>
-              <a class="link-underline" href="#tratamentos">Ver tratamentos</a>
-            </div>
-          </div>
-
-          <figure class="hero-figure reveal">
-            <img
-              src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/15a2f84d960eecfb23133c1e8cc94e9e_generated_image.png"
-              alt="Sala de tratamento da Estética Francieli"
-            />
-            <div class="rating-badge">
-              <div>
-                <strong>5,0</strong>
-                <span>no Google</span>
-                <small>+500 clientes</small>
-              </div>
-            </div>
-          </figure>
-        </div>
-      </section>
-
-      <!-- ================= TRATAMENTOS ================= -->
-      <section class="section" id="tratamentos">
-        <div class="wrap wrap-wide">
-          <div class="services-head reveal">
-            <p class="eyebrow">Tratamentos</p>
-            <h2>Serviços especializados</h2>
-            <p class="lead">
-              Protocolos pensados para o seu tipo de pele e para os seus objetivos, sempre com
-              avaliação individual antes de cada procedimento.
-            </p>
-            <div class="services-rule"></div>
-          </div>
-
-          <div class="services-grid">
-            <article class="treatment reveal">
-              <img
-                src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/ea4c1eb93ce3d8be55627ea54862e96b_generated_image.png"
-                alt="Harmonização Facial"
-              />
-              <h3>Harmonização Facial</h3>
-              <p>
-                Equilíbrio e simetria para o rosto com preenchedores e toxina botulínica,
-                respeitando a sua anatomia natural.
-              </p>
-              <p class="price-note">Valor definido na avaliação</p>
-              <a class="treatment-link wa-link" href="#" data-treatment="Harmonização Facial">
-                Saber mais <span aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="treatment reveal">
-              <img
-                src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/c1219c599ef60e98a55fe345cf511c7b_generated_image.png"
-                alt="Drenagem Linfática"
-              />
-              <h3>Drenagem Linfática</h3>
-              <p>
-                Massagem suave e rítmica que reduz a retenção de líquidos, melhora a circulação e
-                traz sensação imediata de leveza.
-              </p>
-              <p class="price-note">Valor definido na avaliação</p>
-              <a class="treatment-link wa-link" href="#" data-treatment="Drenagem Linfática">
-                Saber mais <span aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="treatment reveal">
-              <img
-                src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/28315a4ed6cbbcd31b224291c4cb90a2_generated_image.png"
-                alt="Limpeza de Pele"
-              />
-              <h3>Limpeza de Pele</h3>
-              <p>
-                Protocolo completo de higienização, esfoliação e extração para uma pele radiante,
-                limpa e saudável.
-              </p>
-              <p class="price-note">Valor definido na avaliação</p>
-              <a class="treatment-link wa-link" href="#" data-treatment="Limpeza de Pele">
-                Saber mais <span aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="treatment reveal">
-              <img
-                src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/25a99b6517d18b4260ca30e7f58b8acb_generated_image.png"
-                alt="Hidratação Profunda"
-              />
-              <h3>Hidratação Profunda</h3>
-              <p>
-                Ácido hialurônico e vitaminas para recuperar o viço, a maciez e a elasticidade da sua
-                pele.
-              </p>
-              <p class="price-note">Valor definido na avaliação</p>
-              <a class="treatment-link wa-link" href="#" data-treatment="Hidratação Profunda">
-                Saber mais <span aria-hidden="true">→</span>
-              </a>
-            </article>
-
-            <article class="treatment reveal">
-              <img
-                src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/84cf7c7bf3b8984f735286d9cabce5f7_generated_image.png"
-                alt="Massagem Modeladora"
-              />
-              <h3>Massagem Modeladora</h3>
-              <p>
-                Técnica especializada para melhorar a circulação, reduzir medidas e promover
-                relaxamento corporal.
-              </p>
-              <p class="price-note">Valor definido na avaliação</p>
-              <a class="treatment-link wa-link" href="#" data-treatment="Massagem Modeladora">
-                Saber mais <span aria-hidden="true">→</span>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= PACOTE ================= -->
-      <section class="package" id="pacote">
-        <div class="wrap">
-          <div class="package-inner reveal">
-            <div>
-              <p class="eyebrow">Monte seu pacote</p>
-              <h2>Escolha seus tratamentos e receba um <em>valor personalizado</em></h2>
-              <p>
-                Selecione quantos tratamentos você quiser. A Francieli avalia a sua escolha e envia o
-                valor do pacote, sem compromisso.
-              </p>
-            </div>
-
-            <div class="package-actions">
-              <a class="btn btn-dark wa-link" href="#" data-message="Olá! Quero montar um pacote de tratamentos.">
-                Montar meu pacote
-              </a>
-              <a class="btn btn-outline" href="#tratamentos">Ver tratamentos</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= SOBRE ================= -->
-      <section class="section about" id="sobre">
-        <div class="wrap about-grid">
-          <figure class="about-figure reveal">
-            <img
-              src="https://media.base44.com/images/public/6b05920fdf520c2313d0b8f5/d51edbd13034b5c711912ae53718d824_generated_image.png"
-              alt="Cuidado facial na Estética Francieli"
-            />
-          </figure>
-
-          <div class="about-copy reveal">
-            <p class="eyebrow">Sobre a clínica</p>
-            <h2>Cuidado e <em>excelência</em> em cada detalhe</h2>
-            <p>
-              A Estética Francieli nasceu da paixão por realçar a beleza única de cada pessoa.
-              Oferecemos tratamentos personalizados em um ambiente acolhedor e sofisticado.
-            </p>
-            <p>
-              Nossa equipe é formada por profissionais altamente qualificados, com as tecnologias
-              mais avançadas do mercado, para resultados naturais, seguros e duradouros.
-            </p>
-
-            <div class="stats">
-              <div class="stat">
-                <strong>500+</strong>
-                <span>Clientes atendidas</span>
-              </div>
-              <div class="stat">
-                <strong>15+</strong>
-                <span>Tratamentos</span>
-              </div>
-              <div class="stat">
-                <strong>100%</strong>
-                <span>Personalizado</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= FIDELIDADE ================= -->
-      <section class="section loyalty" id="fidelidade">
-        <div class="wrap">
-          <div class="loyalty-grid">
-            <div class="reveal">
-              <p class="eyebrow">Fidelidade</p>
-              <h2>Sua fidelidade é recompensada</h2>
-              <p class="intro">
-                A cada visita você acumula vistos. Ao completar dez, a próxima sessão é por nossa
-                conta.
-              </p>
-
-              <ul class="rules">
-                <li>
-                  <span class="num">01</span>
-                  <div>
-                    <h3>Primeira visita</h3>
-                    <b>2 vistos</b>
-                    <p>Na sua primeira visita à clínica você já começa o cartão com dois vistos.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="num">02</span>
-                  <div>
-                    <h3>Cada procedimento</h3>
-                    <b>1 visto</b>
-                    <p>Todo procedimento realizado soma mais um visto ao seu cartão fidelidade.</p>
-                  </div>
-                </li>
-                <li>
-                  <span class="num">03</span>
-                  <div>
-                    <h3>Cartão completo</h3>
-                    <b>Sessão gratuita</b>
-                    <p>Ao completar 10 vistos, sua próxima sessão é por nossa conta.</p>
-                  </div>
-                </li>
-              </ul>
-
-              <a
-                class="btn btn-ghost-light wa-link"
-                href="#"
-                data-message="Olá! Quero começar meu cartão fidelidade."
-              >
-                Começar meu cartão
-              </a>
-            </div>
-
-            <div class="reveal">
-              <div class="loyalty-card">
-                <div class="loyalty-card-head">
-                  <h3>Meu cartão</h3>
-                  <small>10 vistos</small>
-                </div>
-
-                <div class="stamps">
-                  <span class="stamp filled">✓</span>
-                  <span class="stamp filled">✓</span>
-                  <span class="stamp">3</span>
-                  <span class="stamp">4</span>
-                  <span class="stamp">5</span>
-                  <span class="stamp">6</span>
-                  <span class="stamp">7</span>
-                  <span class="stamp">8</span>
-                  <span class="stamp">9</span>
-                  <span class="stamp">10</span>
-                </div>
-
-                <p>No cartão completo, avise a recepção para agendar sua sessão gratuita.</p>
-              </div>
-            </div>
-          </div>
-
-          <blockquote class="quote reveal">
-            <p>“Cada rosto tem uma história. Nosso trabalho é apenas iluminá-la.”</p>
-            <cite>Estética Francieli</cite>
-          </blockquote>
-        </div>
-      </section>
-
-      <!-- ================= CONTATO ================= -->
-      <section class="section contact" id="contato">
-        <div class="wrap contact-grid">
-          <div class="reveal">
-            <p class="eyebrow">Contato</p>
-            <h2>Agende sua <em>avaliação</em></h2>
-            <p class="lead">
-              Entre em contato para tirar dúvidas ou agendar seu horário. Respondemos rapidamente
-              pelo WhatsApp.
-            </p>
-
-            <dl>
-              <div>
-                <dt>WhatsApp</dt>
-                <dd><a class="wa-link" href="#">(11) 95359-3931</a></dd>
-              </div>
-              <div>
-                <dt>E-mail</dt>
-                <dd><a href="mailto:Francielileao1592@gmail.com">Francielileao1592@gmail.com</a></dd>
-              </div>
-              <div>
-                <dt>Endereço</dt>
-                <dd>Av. Paulista, 1000 — Sala 42, São Paulo - SP</dd>
-              </div>
-              <div>
-                <dt>Horário</dt>
-                <dd>Seg a Sex: 9h às 19h</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="contact-form-col reveal">
-            <form id="contactForm" novalidate>
-              <div class="field">
-                <label for="name">Nome completo *</label>
-                <input id="name" name="name" maxlength="80" placeholder="Como podemos te chamar?" required />
-              </div>
-
-              <div class="field">
-                <label for="phone">WhatsApp *</label>
-                <input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  inputmode="tel"
-                  maxlength="20"
-                  placeholder="(11) 99999-9999"
-                  required
-                />
-              </div>
-
-              <div class="field">
-                <label for="email">E-mail (opcional)</label>
-                <input id="email" name="email" type="email" maxlength="120" placeholder="seu@email.com" />
-              </div>
-
-              <div class="field">
-                <label for="treatment">Tratamento de interesse</label>
-                <select id="treatment" name="treatment">
-                  <option>Avaliação Geral</option>
-                  <option>Harmonização Facial</option>
-                  <option>Drenagem Linfática</option>
-                  <option>Limpeza de Pele</option>
-                  <option>Hidratação Profunda</option>
-                  <option>Massagem Modeladora</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="message">Mensagem (opcional)</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="4"
-                  maxlength="300"
-                  placeholder="Conte um pouco sobre o que você procura"
-                ></textarea>
-              </div>
-
-              <button class="btn btn-dark" type="submit" id="submitBtn">
-                Enviar e falar no WhatsApp
-              </button>
-
-              <p class="form-status" id="formStatus" role="status"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-grid">
-          <div class="footer-col-1">
-            <p class="footer-brand">
-              <span class="diamond" aria-hidden="true"></span>
-              Estética Francieli
-            </p>
-            <p class="footer-about">
-              Realçando sua beleza natural com segurança, tecnologia e muito carinho. Sua autoestima
-              em primeiro lugar.
-            </p>
-          </div>
-
-          <div class="footer-col-2">
-            <p class="footer-label">Contato</p>
-            <ul class="footer-list">
-              <li><a class="wa-link" href="#">(11) 95359-3931</a></li>
-              <li><a href="mailto:Francielileao1592@gmail.com">Francielileao1592@gmail.com</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-col-3">
-            <p class="footer-label">Clínica</p>
-            <ul class="footer-list">
-              <li>Av. Paulista, 1000 — Sala 42, São Paulo - SP</li>
-              <li>Seg a Sex: 9h às 19h</li>
-            </ul>
-          </div>
-        </div>
-
-        <p class="wordmark">Estética Francieli</p>
-
-        <p class="copyright">© <span id="year">2026</span> Estética Francieli. Todos os direitos reservados.</p>
-      </div>
-    </footer>
-
-    <!-- ================= WHATSAPP FLUTUANTE ================= -->
-    <a class="wa-float wa-link" href="#" aria-label="Falar no WhatsApp" target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M17.47 14.38c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.79-1.67-2.09-.17-.3-.02-.46.13-.61.15-.15.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.34 5.1 4.56.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.53 15.23L2 22l4.9-1.42A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.1.9.9-3.02-.2-.31A8.2 8.2 0 1 1 12 20.2z"
-        />
-      </svg>
-    </a>
-
-    <script>
-      (function () {
-        var PHONE = "5511953593931";
-        var DEFAULT_MESSAGE = "Olá! Gostaria de agendar uma avaliação.";
-
-        function waLink(message) {
-          return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(message || DEFAULT_MESSAGE);
-        }
-
-        /* ---- links do WhatsApp ---- */
-        document.querySelectorAll("a.wa-link").forEach(function (link) {
-          var treatment = link.getAttribute("data-treatment");
-          var custom = link.getAttribute("data-message");
-          var message = custom
-            ? custom
-            : treatment
-            ? "Olá! Gostaria de saber mais sobre: " + treatment + "."
-            : DEFAULT_MESSAGE;
-          link.setAttribute("href", waLink(message));
-          link.setAttribute("target", "_blank");
-          link.setAttribute("rel", "noreferrer");
-        });
-
-        document.getElementById("menuWhats").setAttribute("href", waLink());
-        document.getElementById("year").textContent = String(new Date().getFullYear());
-
-        /* ---- header com borda ao rolar ---- */
-        var header = document.getElementById("siteHeader");
-        function onScroll() {
-          header.classList.toggle("scrolled", window.scrollY > 10);
-        }
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-
-        /* ---- menu mobile ---- */
-        var menu = document.getElementById("mobileMenu");
-        var toggle = document.getElementById("menuToggle");
-        var closeBtn = document.getElementById("menuClose");
-
-        function openMenu() {
-          menu.classList.add("open");
-          menu.setAttribute("aria-hidden", "false");
-          toggle.setAttribute("aria-expanded", "true");
-          document.body.classList.add("no-scroll");
-        }
-
-        function closeMenu() {
-          menu.classList.remove("open");
-          menu.setAttribute("aria-hidden", "true");
-          toggle.setAttribute("aria-expanded", "false");
-          document.body.classList.remove("no-scroll");
-        }
-
-        toggle.addEventListener("click", openMenu);
-        closeBtn.addEventListener("click", closeMenu);
-        menu.querySelectorAll("[data-close]").forEach(function (link) {
-          link.addEventListener("click", closeMenu);
-        });
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape") closeMenu();
-        });
-
-        /* ---- animação de entrada ---- */
-        var revealItems = document.querySelectorAll(".reveal");
-
-        if ("IntersectionObserver" in window) {
-          var observer = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add("is-visible");
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.15, rootMargin: "0px 0px -60px 0px" }
-          );
-          revealItems.forEach(function (item, index) {
-            item.style.transitionDelay = Math.min(index % 3, 2) * 0.08 + "s";
-            observer.observe(item);
-          });
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, Check, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import harmonizacaoUrl from "container:///mnt/data/src/assets/e0e115a792fa2c2b-image_search_0_real_aesthetic_facial_harmonization_procedure_syringe_tray_clinic.png";
+import drenagemUrl from "container:///mnt/data/src/assets/9270364f0df7cac6-image_search_1_real_lymphatic_drainage_massage_tools_oil_cream_spa.png";
+import limpezaUrl from "container:///mnt/data/src/assets/4c70cd419e198d68-image_search_2_real_facial_cleansing_skincare_products_spa_tray.jpg";
+import modeladoraUrl from "container:///mnt/data/src/assets/aee2026642fc1341-image_search_3_real_body_modeling_massage_cream_cupping_tools_spa.png";
+import clinicaLogoUrl from "container:///mnt/data/src/assets/51adeaba4b0d8fbb-img-u7536913240995666921-1.jpg";
+
+const DEFAULT_PHONE_DISPLAY = "(11) 95359-3931";
+const DEFAULT_PHONE = "5511953593931";
+const DEFAULT_EMAIL = "Francielileao1592@gmail.com";
+const DEFAULT_ADDRESS = "Av. Paulista, 1000 — Sala 42, São Paulo - SP";
+const DEFAULT_HOURS = "Seg a Sex: 9h às 19h";
+const DEFAULT_MESSAGE = "Olá! Gostaria de agendar uma avaliação.";
+const ADMIN_EMAIL = "francielileao1592@gmail.com";
+const ADMIN_PASSWORD = "120625esteticafran";
+const ADMIN_NAME = "Francieli";
+
+type ContactValue = { name: string; birthDate: string; phone: string; email: string; treatment: string; message: string; createdAt: string };
+type PageId = "inicio" | "tratamentos" | "pacote" | "sobre" | "fidelidade" | "contato" | "contrato" | "area" | "painel";
+
+type TreatmentItem = { id: string; name: string; imageKey: string; desc: string; priceLabel: string };
+type SiteContact = { phoneDisplay: string; phone: string; email: string; address: string; hours: string };
+type LoyaltyRules = { firstVisitStamps: number; perProcedureStamps: number; freeAtStamps: number };
+type SiteSettings = {
+  heroTitle: string;
+  heroHighlight: string;
+  heroSubtitle: string;
+  aboutText1: string;
+  aboutText2: string;
+  quote: string;
+  contact: SiteContact;
+  treatments: TreatmentItem[];
+  loyalty: LoyaltyRules;
+  notice: string;
+  adminKeyHash?: string;
+};
+
+const DEFAULT_TREATMENTS: TreatmentItem[] = [
+  { id: "harmonizacao", name: "Harmonização Facial", imageKey: "harmonizacao", desc: "Equilíbrio e simetria para o rosto com preenchedores e toxina botulínica, respeitando a sua anatomia natural.", priceLabel: "Valor definido na avaliação" },
+  { id: "drenagem", name: "Drenagem Linfática", imageKey: "drenagem", desc: "Massagem suave e rítmica que reduz a retenção de líquidos, melhora a circulação e traz sensação imediata de leveza.", priceLabel: "Valor definido na avaliação" },
+  { id: "limpeza", name: "Limpeza de Pele", imageKey: "limpeza", desc: "Protocolo completo de higienização, esfoliação e extração para uma pele radiante, limpa e saudável.", priceLabel: "Valor definido na avaliação" },
+  { id: "hidratacao", name: "Hidratação Profunda", imageKey: "limpeza", desc: "Ácido hialurônico e vitaminas para recuperar o viço, a maciez e a elasticidade da sua pele.", priceLabel: "Valor definido na avaliação" },
+  { id: "modeladora", name: "Massagem Modeladora", imageKey: "modeladora", desc: "Técnica especializada para melhorar a circulação, reduzir medidas e promover relaxamento corporal.", priceLabel: "Valor definido na avaliação" },
+];
+
+const DEFAULT_SETTINGS: SiteSettings = {
+  heroTitle: "Realce sua beleza natural com cuidado e elegância",
+  heroHighlight: "beleza natural",
+  heroSubtitle: "Tratamentos estéticos personalizados, com tecnologia de ponta e profissionais especializados. Um ambiente acolhedor para você se reconhecer no espelho.",
+  aboutText1: "A Estética Francieli nasceu da paixão por realçar a beleza única de cada pessoa. Oferecemos tratamentos personalizados em um ambiente acolhedor e sofisticado.",
+  aboutText2: "Nossa equipe é formada por profissionais altamente qualificados, com as tecnologias mais avançadas do mercado, para resultados naturais, seguros e duradouros.",
+  quote: "Cada rosto tem uma história. Nosso trabalho é apenas iluminá-la.",
+  contact: { phoneDisplay: DEFAULT_PHONE_DISPLAY, phone: DEFAULT_PHONE, email: DEFAULT_EMAIL, address: DEFAULT_ADDRESS, hours: DEFAULT_HOURS },
+  treatments: DEFAULT_TREATMENTS,
+  loyalty: { firstVisitStamps: 2, perProcedureStamps: 1, freeAtStamps: 10 },
+  notice: "",
+};
+
+function imageForKey(key: string) {
+  if (key === "harmonizacao") return harmonizacaoUrl;
+  if (key === "drenagem") return drenagemUrl;
+  if (key === "modeladora") return modeladoraUrl;
+  return limpezaUrl;
+}
+
+const PAGES: { id: PageId; label: string }[] = [
+  { id: "inicio", label: "Início" },
+  { id: "tratamentos", label: "Tratamentos" },
+  { id: "pacote", label: "Monte seu pacote" },
+  { id: "sobre", label: "Sobre" },
+  { id: "fidelidade", label: "Fidelidade" },
+  { id: "contato", label: "Contato" },
+  { id: "contrato", label: "Contrato" },
+  { id: "area", label: "Entrar" },
+];
+
+async function callApi(action: string, args: Record<string, unknown>) {
+  const res = await fetch("actions", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ action, args }),
+  });
+  const json = await res.json().catch(() => null);
+  if (!res.ok || !json || json.error) throw new Error(json?.error || `Falha na operação (${res.status})`);
+  return json.data;
+}
+
+const DEFAULT_CONTRACT = `CONTRATO MODELO — PRESTAÇÃO DE SERVIÇOS ESTÉTICOS
+Estética Francieli — Av. Paulista, 1000 — Sala 42, São Paulo - SP
+
+Este é um contrato modelo. Substitua os campos entre [colchetes] pelo texto final da clínica antes de usar com clientes.
+
+1. PARTES
+CONTRATADA: Estética Francieli, [CNPJ / CPF], com endereço acima.
+CONTRATANTE: [Nome completo da cliente], [CPF], [endereço], [WhatsApp / e-mail].
+
+2. OBJETO
+Prestação do(s) tratamento(s) estético(s) descrito(s) na ficha de avaliação: [tratamento(s)], conforme protocolo definido após avaliação individual.
+
+3. AVALIAÇÃO E PROTOCOLO
+3.1. Antes do início, a contratante passa por avaliação individual.
+3.2. O número de sessões, os intervalos e os cuidados pós-procedimento são definidos nessa avaliação e registrados na ficha da cliente.
+3.3. Resultados variam conforme o organismo, os cuidados seguidos e a assiduidade da contratante.
+
+4. OBRIGAÇÕES DA CONTRATADA
+4.1. Realizar os procedimentos com técnica, higiene e materiais adequados.
+4.2. Informar os cuidados antes e depois de cada sessão.
+4.3. Registrar cada sessão realizada na ficha da cliente.
+
+5. OBRIGAÇÕES DA CONTRATANTE
+5.1. Informar condições de saúde, alergias, medicamentos e procedimentos anteriores.
+5.2. Seguir as orientações e os cuidados pós-procedimento.
+5.3. Comparecer nos horários agendados ou avisar com antecedência, conforme a política de reagendamento da clínica.
+
+6. VALORES E PAGAMENTO
+6.1. Valor total: R$ [valor].
+6.2. Forma de pagamento: [à vista / parcelado — detalhar parcelas e datas].
+6.3. O valor do pacote refere-se ao protocolo descrito na ficha de avaliação.
+
+7. CANCELAMENTO, REAGENDAMENTO E FALTAS
+7.1. Reagendamento: avisar com, no mínimo, [24h] de antecedência.
+7.2. Falta sem aviso pode implicar perda da sessão, conforme a política informada na avaliação.
+7.3. O cancelamento do pacote segue as regras informadas na contratação, respeitando a legislação vigente.
+
+8. DADOS PESSOAIS
+Os dados da contratante são usados apenas para atendimento, agendamento, registro das sessões e contato sobre o tratamento, conforme a Lei Geral de Proteção de Dados (LGPD).
+
+9. VIGÊNCIA
+Este contrato vale a partir da assinatura até a conclusão do protocolo, ou até o cancelamento nos termos da cláusula 7.
+
+São Paulo, [dia] de [mês] de [ano].
+
+____________________________________
+Estética Francieli — CONTRATADA
+
+____________________________________
+[Nome da cliente] — CONTRATANTE`;
+
+function fillContract(
+  text: string,
+  fields: { name: string; cpf: string; treatment: string; value: string; date: string }
+) {
+  let out = text;
+  const name = fields.name.trim();
+  const cpf = fields.cpf.trim();
+  const treatment = fields.treatment.trim();
+  const value = fields.value.trim();
+  let dateText = "[dia] de [mês] de [ano]";
+  if (fields.date) {
+    const [y, m, d] = fields.date.split("-");
+    const months = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+    const mi = Number(m) - 1;
+    if (y && mi >= 0 && mi < 12 && d) dateText = `${Number(d)} de ${months[mi]} de ${y}`;
+  }
+  if (name) {
+    out = out.split("[Nome completo da cliente]").join(name);
+    out = out.split("[Nome da cliente]").join(name);
+  }
+  if (cpf) out = out.split("[CPF]").join(cpf);
+  if (treatment) out = out.split("[tratamento(s)]").join(treatment);
+  if (value) out = out.split("R$ [valor]").join(value === "Valor definido na avaliação" ? value : `R$ ${value}`);
+  out = out.split("[dia] de [mês] de [ano]").join(dateText);
+  return out;
+}
+
+function formatDateBr(iso: string) {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+function cloneSettings(s: SiteSettings): SiteSettings {
+  return {
+    ...s,
+    contact: { ...s.contact },
+    treatments: s.treatments.map((t) => ({ ...t })),
+    loyalty: { ...s.loyalty },
+  };
+}
+
+function mergeSettings(raw: any): SiteSettings {
+  if (!raw || typeof raw !== "object") return cloneSettings(DEFAULT_SETTINGS);
+  const base = cloneSettings(DEFAULT_SETTINGS);
+  return {
+    heroTitle: typeof raw.heroTitle === "string" && raw.heroTitle.trim() ? raw.heroTitle : base.heroTitle,
+    heroHighlight: typeof raw.heroHighlight === "string" ? raw.heroHighlight : base.heroHighlight,
+    heroSubtitle: typeof raw.heroSubtitle === "string" && raw.heroSubtitle.trim() ? raw.heroSubtitle : base.heroSubtitle,
+    aboutText1: typeof raw.aboutText1 === "string" && raw.aboutText1.trim() ? raw.aboutText1 : base.aboutText1,
+    aboutText2: typeof raw.aboutText2 === "string" && raw.aboutText2.trim() ? raw.aboutText2 : base.aboutText2,
+    quote: typeof raw.quote === "string" && raw.quote.trim() ? raw.quote : base.quote,
+    contact: {
+      phoneDisplay: typeof raw.contact?.phoneDisplay === "string" && raw.contact.phoneDisplay.trim() ? raw.contact.phoneDisplay : base.contact.phoneDisplay,
+      phone: typeof raw.contact?.phone === "string" && raw.contact.phone.trim() ? raw.contact.phone : base.contact.phone,
+      email: typeof raw.contact?.email === "string" && raw.contact.email.trim() ? raw.contact.email : base.contact.email,
+      address: typeof raw.contact?.address === "string" && raw.contact.address.trim() ? raw.contact.address : base.contact.address,
+      hours: typeof raw.contact?.hours === "string" && raw.contact.hours.trim() ? raw.contact.hours : base.contact.hours,
+    },
+    treatments: Array.isArray(raw.treatments) && raw.treatments.length > 0 ? raw.treatments.map((t: any, i: number) => ({
+      id: typeof t?.id === "string" && t.id ? t.id : `tratamento-${i}`,
+      name: typeof t?.name === "string" && t.name.trim() ? t.name : `Tratamento ${i + 1}`,
+      imageKey: typeof t?.imageKey === "string" && t.imageKey ? t.imageKey : "limpeza",
+      desc: typeof t?.desc === "string" ? t.desc : "",
+      priceLabel: typeof t?.priceLabel === "string" && t.priceLabel.trim() ? t.priceLabel : "Valor definido na avaliação",
+    })) : base.treatments.map((t) => ({ ...t })),
+    loyalty: {
+      firstVisitStamps: Number.isFinite(Number(raw.loyalty?.firstVisitStamps)) && Number(raw.loyalty.firstVisitStamps) >= 0 ? Number(raw.loyalty.firstVisitStamps) : base.loyalty.firstVisitStamps,
+      perProcedureStamps: Number.isFinite(Number(raw.loyalty?.perProcedureStamps)) && Number(raw.loyalty.perProcedureStamps) >= 0 ? Number(raw.loyalty.perProcedureStamps) : base.loyalty.perProcedureStamps,
+      freeAtStamps: Number.isFinite(Number(raw.loyalty?.freeAtStamps)) && Number(raw.loyalty.freeAtStamps) >= 1 ? Number(raw.loyalty.freeAtStamps) : base.loyalty.freeAtStamps,
+    },
+    notice: typeof raw.notice === "string" ? raw.notice : "",
+    adminKeyHash: typeof raw.adminKeyHash === "string" ? raw.adminKeyHash : undefined,
+  };
+}
+
+function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { el.classList.add("is-visible"); return; }
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { el.classList.add("is-visible"); obs.unobserve(el); } });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}s` }}>{children}</div>;
+}
+
+export default function App() {
+  const [page, setPage] = useState<PageId>("inicio");
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [birthDate, setBirthDate] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [treatment, setTreatment] = useState("Avaliação Geral");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const [statusError, setStatusError] = useState(false);
+  const [waFallback, setWaFallback] = useState("");
+  const [savedCount, setSavedCount] = useState<number | null>(null);
+
+  // Site settings (adm)
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>(() => cloneSettings(DEFAULT_SETTINGS));
+  const [settingsId, setSettingsId] = useState<string | null>(null);
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
+  const [panelDraft, setPanelDraft] = useState<SiteSettings>(() => cloneSettings(DEFAULT_SETTINGS));
+  const [panelInit, setPanelInit] = useState(false);
+  const [panelBusy, setPanelBusy] = useState(false);
+  const [panelStatus, setPanelStatus] = useState("");
+  const [panelError, setPanelError] = useState(false);
+  const [authBirthDate, setAuthBirthDate] = useState("");
+  const [signedContracts, setSignedContracts] = useState<any[]>([]);
+
+  // Pacote
+  const [selectedTreatments, setSelectedTreatments] = useState<string[]>([]);
+  const [packageDate, setPackageDate] = useState("");
+  const [packageName, setPackageName] = useState("");
+  const [packageBirthDate, setPackageBirthDate] = useState("");
+  const [packageStatus, setPackageStatus] = useState("");
+
+  // Fidelidade — 1 tratamento feito = 1 visto
+  const [loyaltyEntries, setLoyaltyEntries] = useState<any[]>([]);
+  const [loyaltyName, setLoyaltyName] = useState("");
+  const [loyaltyBirthDate, setLoyaltyBirthDate] = useState("");
+  const [loyaltyTreatment, setLoyaltyTreatment] = useState("");
+  const [loyaltyOther, setLoyaltyOther] = useState("");
+  const [loyaltyDate, setLoyaltyDate] = useState("");
+  const [loyaltyBusy, setLoyaltyBusy] = useState(false);
+  const [loyaltyStatus, setLoyaltyStatus] = useState("");
+  const [loyaltyError, setLoyaltyError] = useState(false);
+  const [loyaltyAdminBusy, setLoyaltyAdminBusy] = useState(false);
+  const [loyaltyAdminStatus, setLoyaltyAdminStatus] = useState("");
+
+  // Contrato
+  const [contractText, setContractText] = useState(DEFAULT_CONTRACT);
+  const [contractId, setContractId] = useState<string | null>(null);
+  const [contractDraft, setContractDraft] = useState(DEFAULT_CONTRACT);
+  const [contractEditing, setContractEditing] = useState(false);
+  const [contractBusy, setContractBusy] = useState(false);
+  const [contractStatus, setContractStatus] = useState("");
+  const [contractStatusError, setContractStatusError] = useState(false);
+  const [contractLoaded, setContractLoaded] = useState(false);
+  const [painelTab, setPainelTab] = useState<"geral" | "contrato">("geral");
+  const [contractRestricted, setContractRestricted] = useState(false);
+  const [contractName, setContractName] = useState("");
+  const [contractBirthDate, setContractBirthDate] = useState("");
+  const [contractCpf, setContractCpf] = useState("");
+  const [contractTreatment, setContractTreatment] = useState("Avaliação Geral");
+  const [contractDate, setContractDate] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
+
+  // Esqueci minha senha
+  const [showForgot, setShowForgot] = useState(false);
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotStatus, setForgotStatus] = useState("");
+  const [forgotError, setForgotError] = useState(false);
+  const [forgotBusy, setForgotBusy] = useState(false);
+  const [forgotStep, setForgotStep] = useState<"email" | "reset">("email");
+  const [forgotAccountId, setForgotAccountId] = useState<string | null>(null);
+  const [forgotAccountValue, setForgotAccountValue] = useState<any>(null);
+  const [forgotNewPassword, setForgotNewPassword] = useState("");
+  const [forgotConfirmPassword, setForgotConfirmPassword] = useState("");
+  const [forgotCodeInput, setForgotCodeInput] = useState("");
+
+  // Assinatura do contrato
+  const [signAgreed, setSignAgreed] = useState(false);
+  const [signEmail, setSignEmail] = useState("");
+  const [signSignature, setSignSignature] = useState("");
+  const [signStatus, setSignStatus] = useState("");
+  const [signError, setSignError] = useState(false);
+  const [signBusy, setSignBusy] = useState(false);
+  const [signedText, setSignedText] = useState("");
+  const [signedMailto, setSignedMailto] = useState("");
+  const [signedCopyStatus, setSignedCopyStatus] = useState("");
+  const [priceMessages, setPriceMessages] = useState<any[]>([]);
+  const [priceMessage, setPriceMessage] = useState("");
+  const [priceBusy, setPriceBusy] = useState(false);
+  const [priceStatus, setPriceStatus] = useState("");
+  const [priceError, setPriceError] = useState(false);
+
+  // Auth / Área
+  const [authTab, setAuthTab] = useState<"login" | "signup">("login");
+  const [authName, setAuthName] = useState("");
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authStatus, setAuthStatus] = useState("");
+  const [authError, setAuthError] = useState(false);
+  const [currentUser, setCurrentUser] = useState<{ name: string; email: string; birthDate?: string; isAdmin?: boolean } | null>(null);
+  const [contactRecords, setContactRecords] = useState<ContactValue[]>([]);
+  const [requestsError, setRequestsError] = useState("");
+  const [requestsLoading, setRequestsLoading] = useState(false);
+
+  const patientLoyaltyEntries = currentUser ? loyaltyEntries.filter((r: any) => typeof r?.value?.patientEmail === "string" && r.value.patientEmail.toLowerCase() === currentUser.email.toLowerCase()).sort((a: any, b: any) => Number(a?.value?.stampNumber || 0) - Number(b?.value?.stampNumber || 0)) : [];
+  const stamps = Array.from({ length: 10 }, (_, i) => i < patientLoyaltyEntries.length);
+  const stampCount = patientLoyaltyEntries.length;
+  const isAdmin = Boolean(currentUser?.isAdmin);
+  const contact = siteSettings.contact;
+  const treatments = siteSettings.treatments;
+  const contractValue = treatments.find((t) => t.name === contractTreatment)?.priceLabel || "Valor definido na avaliação";
+  const filledContract = fillContract(contractText, { name: contractName, cpf: contractCpf, treatment: contractTreatment, value: contractValue, date: contractDate });
+  const waLink = (msg: string) => `https://wa.me/${contact.phone}?text=${encodeURIComponent(msg || DEFAULT_MESSAGE)}`;
+  const mailtoLink = `mailto:${contact.email}`;
+
+  function renderHeroTitle() {
+    const title = siteSettings.heroTitle;
+    const hl = siteSettings.heroHighlight.trim();
+    if (hl && title.includes(hl)) {
+      const [before, ...rest] = title.split(hl);
+      const after = rest.join(hl);
+      return <>{before}<em>{hl}</em>{after}</>;
+    }
+    return <>{title}</>;
+  }
+
+  function goTo(next: PageId) {
+    setPage(next);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+    setContractRestricted(false);
+  }, [page]);
+
+  useEffect(() => {
+    if (!currentUser) return;
+    setName(currentUser.name);
+    setBirthDate(currentUser.birthDate || "");
+    setPackageName(currentUser.name);
+    setPackageBirthDate(currentUser.birthDate || "");
+    setContractName(currentUser.name);
+    setContractBirthDate(currentUser.birthDate || "");
+    setLoyaltyName(currentUser.name);
+    setLoyaltyBirthDate(currentUser.birthDate || "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser?.email]);
+
+  useEffect(() => {
+    if (contractEditing && !isAdmin) {
+      setContractRestricted(true);
+      setContractEditing(false);
+      setContractDraft(contractText);
+    }
+  }, [contractEditing, isAdmin, contractText]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  async function reloadRecords() {
+    const data = await callApi("records.list", { collection: "contact_requests" });
+    const records = Array.isArray(data?.records) ? data.records : [];
+    setSavedCount(records.length);
+  }
+
+  async function reloadContactRecords() {
+    setRequestsLoading(true);
+    try {
+      const data = await callApi("records.list", { collection: "contact_requests" });
+      const records = Array.isArray(data?.records) ? data.records : [];
+      setContactRecords(records.map((r: any) => r.value).filter((v: any) => v && typeof v.name === "string"));
+      setRequestsError("");
+    } catch (err) {
+      setRequestsError(`Não foi possível carregar os pedidos agora. ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setRequestsLoading(false);
+    }
+  }
+
+  async function reloadSignedContracts() {
+    try {
+      const data = await callApi("records.list", { collection: "contract" });
+      const records = Array.isArray(data?.records) ? data.records : [];
+      setSignedContracts(records.filter((r: any) => r?.value?.status === "assinado"));
+    } catch { /* painel mostra mensagem se falhar ao carregar */ }
+  }
+
+  async function reloadPriceMessages() {
+    try {
+      const data = await callApi("records.list", { collection: "price_messages" });
+      const records = Array.isArray(data?.records) ? data.records : [];
+      setPriceMessages(records);
+    } catch { /* o painel mostra a lista vazia se a leitura falhar */ }
+  }
+
+  async function reloadSiteSettings() {
+    try {
+      const data = await callApi("records.list", { collection: "site_settings" });
+      const records = Array.isArray(data?.records) ? data.records : [];
+      const first = records[0];
+      if (first && first.value && typeof first.value === "object") {
+        const merged = mergeSettings(first.value);
+        setSiteSettings(merged);
+        setSettingsId(String(first.id));
+        if (!panelInit) { setPanelDraft(cloneSettings(merged)); setPanelInit(true); }
+      } else {
+        setSettingsId(null);
+        if (!panelInit) { setPanelDraft(cloneSettings(DEFAULT_SETTINGS)); setPanelInit(true); }
+      }
+    } catch {
+      if (!panelInit) { setPanelDraft(cloneSettings(DEFAULT_SETTINGS)); setPanelInit(true); }
+    } finally {
+      setSettingsLoaded(true);
+    }
+  }
+
+  useEffect(() => {
+    if (currentUser) reloadContactRecords();
+    if (currentUser) reloadLoyaltyEntries();
+    if (currentUser?.isAdmin) { reloadSignedContracts(); reloadPriceMessages(); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser]);
+
+  async function listAccounts() {
+    const data = await callApi("records.list", { collection: "clinic_accounts" });
+    const records = Array.isArray(data?.records) ? data.records : [];
+    return records;
+  }
+
+  async function hashPassword(password: string) {
+    if (!crypto?.subtle) throw new Error("Não foi possível processar a senha neste navegador.");
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password));
+    return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function handleCreateAccount(e: React.FormEvent) {
+    e.preventDefault();
+    setAuthStatus(""); setAuthError(false);
+    const cleanName = authName.replace(/\s+/g, " ").trim();
+    const cleanEmail = authEmail.replace(/\s+/g, "").trim().toLowerCase();
+    if (cleanName.length < 2) { setAuthStatus("Informe seu nome completo."); setAuthError(true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) { setAuthStatus("Informe um e-mail válido."); setAuthError(true); return; }
+    if (cleanEmail === ADMIN_EMAIL) { setAuthStatus("Esse e-mail é da conta da doutora. Use Entrar com a senha da conta da doutora."); setAuthError(true); return; }
+    if (!authBirthDate) { setAuthStatus("Informe sua data de nascimento."); setAuthError(true); return; }
+    if (authPassword.length < 6) { setAuthStatus("A senha precisa ter pelo menos 6 caracteres."); setAuthError(true); return; }
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `account-${Date.now()}`;
+    setAuthBusy(true);
+    try {
+      const accounts = await listAccounts();
+      const exists = accounts.some((a: any) => typeof a.value?.email === "string" && a.value.email.toLowerCase() === cleanEmail);
+      if (exists) { setAuthStatus("Já existe conta com esse e-mail. Use Entrar ou Esqueci minha senha."); setAuthError(true); setAuthBusy(false); return; }
+      const passwordHash = await hashPassword(authPassword);
+      const value = { name: cleanName, email: cleanEmail, birthDate: authBirthDate, passwordHash, isAdmin: false, isClinicAccount: accounts.length === 0, createdAt: new Date().toISOString() };
+      await callApi("records.create", { collection: "clinic_accounts", value, idempotency_key: idempotencyKey });
+      setCurrentUser({ name: cleanName, email: cleanEmail, birthDate: authBirthDate, isAdmin: false });
+      setAuthName(""); setAuthEmail(""); setAuthPassword(""); setAuthBirthDate("");
+      setAuthBusy(false);
+      setAuthStatus("Conta criada. Você está logada.");
+      setAuthError(false);
+    } catch (err) {
+      setAuthBusy(false);
+      setAuthStatus(`Não foi possível criar a conta agora. ${err instanceof Error ? err.message : String(err)}`);
+      setAuthError(true);
+    }
+  }
+
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    setAuthStatus(""); setAuthError(false);
+    const cleanEmail = authEmail.replace(/\s+/g, "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) { setAuthStatus("Informe um e-mail válido."); setAuthError(true); return; }
+    if (!authPassword) { setAuthStatus("Informe sua senha."); setAuthError(true); return; }
+    setAuthBusy(true);
+    try {
+      if (cleanEmail === ADMIN_EMAIL) {
+        let adminBirthDate = "";
+        let adminAccount: any = null;
+        try {
+          const accounts = await listAccounts();
+          adminAccount = accounts.find((a: any) => typeof a.value?.email === "string" && a.value.email.toLowerCase() === ADMIN_EMAIL);
+          if (adminAccount && typeof adminAccount.value?.birthDate === "string") adminBirthDate = adminAccount.value.birthDate;
+        } catch { /* conta fixa do adm entra mesmo sem registro salvo */ }
+        let passwordOk = false;
+        if (adminAccount && typeof adminAccount.value?.passwordHash === "string" && adminAccount.value.passwordHash) {
+          passwordOk = (await hashPassword(authPassword)) === adminAccount.value.passwordHash;
         } else {
-          revealItems.forEach(function (item) {
-            item.classList.add("is-visible");
-          });
+          passwordOk = authPassword === ADMIN_PASSWORD;
         }
+        if (!passwordOk) {
+          setAuthBusy(false);
+          setAuthStatus("E-mail ou senha incorretos. Confira e tente de novo, ou use Esqueci minha senha.");
+          setAuthError(true);
+          return;
+        }
+        setAuthStatus("Você está logada.");
+        setAuthError(false);
+        setCurrentUser({ name: ADMIN_NAME, email: cleanEmail, birthDate: adminBirthDate, isAdmin: true });
+        setAuthEmail(""); setAuthPassword("");
+        setAuthBusy(false);
+        setAuthStatus("");
+        return;
+      }
+      const accounts = await listAccounts();
+      const account = accounts.find((a: any) => typeof a.value?.email === "string" && a.value.email.toLowerCase() === cleanEmail);
+      if (!account) {
+        setAuthBusy(false);
+        setAuthStatus("Não encontramos conta com esse e-mail. Use Criar conta.");
+        setAuthError(true);
+        return;
+      }
+      const passwordHash = await hashPassword(authPassword);
+      if (account.value?.passwordHash !== passwordHash) {
+        setAuthBusy(false);
+        setAuthStatus("E-mail ou senha incorretos. Confira e tente de novo, ou use Esqueci minha senha.");
+        setAuthError(true);
+        return;
+      }
+      setAuthStatus("Você está logada.");
+      setAuthError(false);
+      setCurrentUser({ name: String(account.value.name || "Clínica"), email: cleanEmail, birthDate: typeof account.value?.birthDate === "string" ? account.value.birthDate : "", isAdmin: false });
+      setAuthEmail(""); setAuthPassword("");
+      setAuthBusy(false);
+      setAuthStatus("");
+    } catch (err) {
+      setAuthBusy(false);
+      setAuthStatus(`Não foi possível entrar agora. ${err instanceof Error ? err.message : String(err)}`);
+      setAuthError(true);
+    }
+  }
 
-        /* ---- formulário de contato (envia para o WhatsApp) ---- */
-        var form = document.getElementById("contactForm");
-        var status = document.getElementById("formStatus");
-        var submitBtn = document.getElementById("submitBtn");
+  function handleLogout() {
+    setCurrentUser(null);
+    setName(""); setBirthDate("");
+    setPackageName(""); setPackageBirthDate("");
+    setContractName(""); setContractBirthDate("");
+    setLoyaltyName(""); setLoyaltyBirthDate("");
+    setContactRecords([]);
+    setSignedContracts([]);
+    setRequestsError("");
+    setAuthPassword("");
+    setMenuOpen(false);
+    setAuthStatus("");
+    goTo("inicio");
+  }
 
-        form.addEventListener("submit", function (event) {
-          event.preventDefault();
-          status.classList.remove("error");
+  async function reloadContract() {
+    const data = await callApi("records.list", { collection: "contract" });
+    const records = Array.isArray(data?.records) ? data.records : [];
+    const first = records.find((r: any) => r?.value?.status !== "assinado") || records[0];
+    if (first && typeof first.value?.text === "string" && first.value.text.trim()) {
+      setContractText(first.value.text);
+      setContractDraft(first.value.text);
+      setContractId(String(first.id));
+    } else {
+      setContractText(DEFAULT_CONTRACT);
+      setContractDraft(DEFAULT_CONTRACT);
+      setContractId(null);
+    }
+    setContractLoaded(true);
+  }
 
-          var name = form.name.value.replace(/\s+/g, " ").trim();
-          var phone = form.phone.value.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
-          var email = form.email.value.replace(/\s+/g, "").trim().toLowerCase();
-          var treatment = form.treatment.value;
-          var message = form.message.value.replace(/\s+/g, " ").trim();
+  async function reloadLoyaltyEntries() {
+    try {
+      const data = await callApi("records.list", { collection: "loyalty_treatments" });
+      const records = Array.isArray(data?.records) ? data.records : [];
+      records.sort((a: any, b: any) => Number(a?.value?.stampNumber || 0) - Number(b?.value?.stampNumber || 0));
+      setLoyaltyEntries(records);
+    } catch { /* API indisponível na prévia — o cartão mostra o que já foi carregado */ }
+  }
 
-          if (name.length < 2) {
-            status.textContent = "Informe seu nome completo.";
-            status.classList.add("error");
-            return;
-          }
+  useEffect(() => {
+    reloadRecords().catch(() => {});
+    reloadContract().catch(() => setContractLoaded(true));
+    reloadLoyaltyEntries();
+    reloadSiteSettings();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-          if (!/^[1-9][1-9]\d{8,9}$/.test(phone)) {
-            status.textContent = "Informe um WhatsApp válido com DDD, por exemplo (11) 99999-9999.";
-            status.classList.add("error");
-            return;
-          }
+  // Painel do Adm — salvar / restaurar
+  function updatePanel<K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) {
+    setPanelStatus("");
+    setPanelDraft((prev) => ({ ...prev, [key]: value }));
+  }
+  function updatePanelContact(key: keyof SiteContact, value: string) {
+    setPanelStatus("");
+    setPanelDraft((prev) => ({ ...prev, contact: { ...prev.contact, [key]: value } }));
+  }
+  function updatePanelLoyalty(key: keyof LoyaltyRules, value: number) {
+    setPanelStatus("");
+    setPanelDraft((prev) => ({ ...prev, loyalty: { ...prev.loyalty, [key]: value } }));
+  }
+  function updatePanelTreatment(index: number, key: keyof TreatmentItem, value: string) {
+    setPanelStatus("");
+    setPanelDraft((prev) => ({ ...prev, treatments: prev.treatments.map((t, i) => (i === index ? { ...t, [key]: value } : t)) }));
+  }
+  function addPanelTreatment() {
+    setPanelStatus("");
+    setPanelDraft((prev) => ({ ...prev, treatments: [...prev.treatments, { id: `novo-${Date.now()}-${prev.treatments.length}`, name: "Novo tratamento", imageKey: "limpeza", desc: "", priceLabel: "Valor definido na avaliação" }] }));
+  }
+  function removePanelTreatment(index: number) {
+    setPanelStatus("");
+    setPanelDraft((prev) => ({ ...prev, treatments: prev.treatments.filter((_, i) => i !== index) }));
+  }
 
-          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-            status.textContent = "Informe um e-mail válido ou deixe o campo em branco.";
-            status.classList.add("error");
-            return;
-          }
+  async function saveSiteSettings(draft: SiteSettings, keyHashOverride?: string) {
+    const value: any = { ...cloneSettings(draft), adminKeyHash: keyHashOverride !== undefined ? keyHashOverride : draft.adminKeyHash };
+    if (!value.adminKeyHash) delete value.adminKeyHash;
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `site-settings-${Date.now()}`;
+    if (settingsId) {
+      await callApi("records.replace", { collection: "site_settings", id: settingsId, value });
+    } else {
+      const created = await callApi("records.create", { collection: "site_settings", value, idempotency_key: idempotencyKey });
+      if (created?.id) setSettingsId(String(created.id));
+    }
+    setSiteSettings(mergeSettings(value));
+    setPanelDraft(cloneSettings(mergeSettings(value)));
+  }
 
-          var text =
-            "Olá! Me chamo " +
-            name +
-            ". Tenho interesse em: " +
-            treatment +
-            ". Meu WhatsApp: " +
-            phone +
-            "." +
-            (message ? " Mensagem: " + message : "");
+  async function handleSavePanel(e: React.FormEvent) {
+    e.preventDefault();
+    setPanelStatus(""); setPanelError(false);
+    if (!panelDraft.heroTitle.trim()) { setPanelStatus("Informe o título do hero."); setPanelError(true); return; }
+    if (!panelDraft.heroSubtitle.trim()) { setPanelStatus("Informe o subtítulo do hero."); setPanelError(true); return; }
+    if (panelDraft.treatments.length === 0) { setPanelStatus("Mantenha pelo menos um tratamento."); setPanelError(true); return; }
+    if (panelDraft.treatments.some((t) => !t.name.trim())) { setPanelStatus("Cada tratamento precisa de um nome."); setPanelError(true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(panelDraft.contact.email.trim())) { setPanelStatus("Informe um e-mail válido para o contato."); setPanelError(true); return; }
+    const cleanPhoneDigits = panelDraft.contact.phone.replace(/\D/g, "");
+    if (cleanPhoneDigits.length < 10) { setPanelStatus("Informe um WhatsApp válido com DDD."); setPanelError(true); return; }
+    if (panelDraft.loyalty.freeAtStamps < 1 || panelDraft.loyalty.firstVisitStamps < 0 || panelDraft.loyalty.perProcedureStamps < 0) { setPanelStatus("Confira as regras de vistos: os números precisam ser positivos."); setPanelError(true); return; }
+    const draftToSave: SiteSettings = {
+      ...cloneSettings(panelDraft),
+      contact: { ...panelDraft.contact, phone: cleanPhoneDigits, email: panelDraft.contact.email.trim() },
+    };
+    setPanelBusy(true);
+    try {
+      await saveSiteSettings(draftToSave);
+      setPanelStatus("Alterações salvas. O site já está atualizado.");
+      setPanelError(false);
+    } catch (err) {
+      setPanelStatus(`Não foi possível salvar agora. ${err instanceof Error ? err.message : String(err)}`);
+      setPanelError(true);
+    } finally {
+      setPanelBusy(false);
+    }
+  }
 
-          var url = waLink(text);
-          window.open(url, "_blank", "noopener");
+  async function handleRestorePanel() {
+    setPanelStatus(""); setPanelError(false);
+    const restored = cloneSettings(DEFAULT_SETTINGS);
+    restored.adminKeyHash = siteSettings.adminKeyHash;
+    setPanelBusy(true);
+    try {
+      await saveSiteSettings(restored);
+      setPanelStatus("Textos originais restaurados. O site já está atualizado.");
+      setPanelError(false);
+    } catch (err) {
+      setPanelStatus(`Não foi possível restaurar agora. ${err instanceof Error ? err.message : String(err)}`);
+      setPanelError(true);
+    } finally {
+      setPanelBusy(false);
+    }
+  }
 
-          status.innerHTML = 'Abrindo o WhatsApp... Se não abrir, <a href="' + url + '" target="_blank" rel="noreferrer">toque aqui</a>.';
-          submitBtn.textContent = "Enviado!";
-          setTimeout(function () {
-            submitBtn.textContent = "Enviar e falar no WhatsApp";
-          }, 4000);
-          form.reset();
-        });
-      })();
-    </script>
-  </body>
+  async function handleRegisterTreatment(e: React.FormEvent) {
+    e.preventDefault();
+    setLoyaltyStatus(""); setLoyaltyError(false);
+    if (!currentUser) { setLoyaltyStatus("Faça login para registrar seus tratamentos e marcar seus vistos."); setLoyaltyError(true); return; }
+    if (stampCount >= 10) { setLoyaltyStatus("Parabéns! Você completou 10 vistos e ganhou sua sessão gratuita."); setLoyaltyError(false); return; }
+    const cleanLoyaltyName = loyaltyName.replace(/\s+/g, " ").trim();
+    if (cleanLoyaltyName.length < 2) { setLoyaltyStatus("Informe seu nome."); setLoyaltyError(true); return; }
+    if (!loyaltyBirthDate) { setLoyaltyStatus("Informe sua data de nascimento."); setLoyaltyError(true); return; }
+    if (!loyaltyTreatment) { setLoyaltyStatus("Escolha o tratamento que você fez."); setLoyaltyError(true); return; }
+    const treatmentName = loyaltyTreatment === "Outro" ? loyaltyOther.replace(/\s+/g, " ").trim() : loyaltyTreatment;
+    if (!treatmentName) { setLoyaltyStatus("Informe qual foi o outro tratamento que você fez."); setLoyaltyError(true); return; }
+    if (!loyaltyDate) { setLoyaltyStatus("Informe a data em que você fez o tratamento."); setLoyaltyError(true); return; }
+    const stampNumber = stampCount + 1;
+    const value = { treatment: treatmentName, date: loyaltyDate, stampNumber, status: "registrado", patientName: cleanLoyaltyName, patientBirthDate: loyaltyBirthDate, patientEmail: currentUser.email.toLowerCase(), createdAt: new Date().toISOString() };
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `loyalty-${Date.now()}`;
+    setLoyaltyBusy(true);
+    try {
+      await callApi("records.create", { collection: "loyalty_treatments", value, idempotency_key: idempotencyKey });
+      await reloadLoyaltyEntries();
+      setLoyaltyTreatment(""); setLoyaltyOther(""); setLoyaltyDate("");
+      if (currentUser) { setLoyaltyName(currentUser.name); setLoyaltyBirthDate(currentUser.birthDate || ""); }
+      if (stampNumber >= 10) {
+        setLoyaltyStatus("Parabéns! Você completou 10 vistos e ganhou sua sessão gratuita.");
+      } else {
+        setLoyaltyStatus(`Visto marcado! Você fez ${treatmentName}. Faltam ${10 - stampNumber} vistos para sua sessão gratuita.`);
+      }
+      setLoyaltyError(false);
+    } catch (err) {
+      setLoyaltyStatus(`Não foi possível registrar o tratamento agora. ${err instanceof Error ? err.message : String(err)}`);
+      setLoyaltyError(true);
+    } finally {
+      setLoyaltyBusy(false);
+    }
+  }
+
+  async function handleConfirmLoyaltyEntry(entry: any) {
+    setLoyaltyAdminStatus("");
+    setLoyaltyAdminBusy(true);
+    try {
+      const value = { ...entry.value, status: "confirmado" };
+      await callApi("records.replace", { collection: "loyalty_treatments", id: String(entry.id), value });
+      await reloadLoyaltyEntries();
+      setLoyaltyAdminStatus(`Visto ${entry.value?.stampNumber} de ${entry.value?.patientName || "paciente"} confirmado.`);
+    } catch (err) {
+      setLoyaltyAdminStatus(`Não foi possível confirmar o visto agora. ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setLoyaltyAdminBusy(false);
+    }
+  }
+
+  async function handleUndoLoyaltyEntry(entry: any) {
+    setLoyaltyAdminStatus("");
+    setLoyaltyAdminBusy(true);
+    try {
+      const deletedStamp = Number(entry?.value?.stampNumber || 0);
+      await callApi("records.delete", { collection: "loyalty_treatments", id: String(entry.id) });
+      const later = loyaltyEntries.filter((r: any) => String(r?.value?.patientEmail || "").toLowerCase() === String(entry?.value?.patientEmail || "").toLowerCase() && Number(r?.value?.stampNumber || 0) > deletedStamp).sort((a: any, b: any) => Number(a?.value?.stampNumber || 0) - Number(b?.value?.stampNumber || 0));
+      for (const item of later) {
+        await callApi("records.replace", { collection: "loyalty_treatments", id: String(item.id), value: { ...item.value, stampNumber: Number(item.value.stampNumber) - 1 } });
+      }
+      await reloadLoyaltyEntries();
+      setLoyaltyAdminStatus(`Visto ${deletedStamp} desfeito. Os vistos seguintes foram renumerados.`);
+    } catch (err) {
+      setLoyaltyAdminStatus(`Não foi possível desfazer o visto agora. ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      setLoyaltyAdminBusy(false);
+    }
+  }
+
+  function handleTogglePackageTreatment(nameValue: string) {
+    setPackageStatus("");
+    setSelectedTreatments((prev) => prev.includes(nameValue) ? prev.filter((n) => n !== nameValue) : [...prev, nameValue]);
+  }
+
+  function handlePackageSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setPackageStatus("");
+    if (selectedTreatments.length === 0) { setPackageStatus("Marque pelo menos um tratamento para montar o pacote."); return; }
+    const who = packageName.replace(/\s+/g, " ").trim();
+    const packageDetails = selectedTreatments.map((n) => {
+      const t = treatments.find((x) => x.name === n);
+      return `${n} — Valor: ${t?.priceLabel || "Valor definido na avaliação"}`;
+    }).join("; ");
+    const text = `Olá! ${who ? `Me chamo ${who}. ` : ""}${packageBirthDate ? `Data de nascimento: ${formatDateBr(packageBirthDate)}. ` : ""}Quero montar um pacote com: ${packageDetails}.${packageDate ? ` Data preferida: ${formatDateBr(packageDate)}.` : ""} Pode me enviar o valor personalizado?`;
+    window.open(waLink(text), "_blank", "noopener");
+    setPackageStatus("Abrindo o WhatsApp com o seu pacote…");
+  }
+
+  async function handlePriceMessageSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setPriceStatus(""); setPriceError(false);
+    const cleanMessage = priceMessage.replace(/\s+/g, " ").trim();
+    if (cleanMessage.length < 2) { setPriceStatus("Escreva sua mensagem para a doutora antes de enviar."); setPriceError(true); return; }
+    if (!currentUser) { setPriceStatus("Faça login para deixar uma mensagem para a doutora."); setPriceError(true); return; }
+    const value = { message: cleanMessage, name: currentUser.name, email: currentUser.email, createdAt: new Date().toISOString() };
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `price-${Date.now()}`;
+    setPriceBusy(true);
+    try {
+      await callApi("records.create", { collection: "price_messages", value, idempotency_key: idempotencyKey });
+      setPriceMessage("");
+      setPriceStatus("Mensagem enviada para a doutora. Ela responde pelo WhatsApp.");
+      setPriceError(false);
+    } catch (err) {
+      setPriceStatus(`Não foi possível enviar a mensagem agora. ${err instanceof Error ? err.message : String(err)}`);
+      setPriceError(true);
+    } finally {
+      setPriceBusy(false);
+    }
+  }
+
+  function handleCopyContract() {
+    const ta = document.createElement("textarea");
+    ta.value = filledContract;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      setCopyStatus("Texto copiado. Cole onde precisar.");
+    } catch {
+      setCopyStatus("Não foi possível copiar automaticamente. Selecione o texto abaixo.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  async function handleForgotSubmit(e: React.SyntheticEvent) {
+    e.preventDefault();
+    setForgotStatus(""); setForgotError(false);
+    const cleanEmail = forgotEmail.replace(/\s+/g, "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) { setForgotStatus("Informe um e-mail válido."); setForgotError(true); return; }
+    setForgotBusy(true);
+    try {
+      const accounts = await listAccounts();
+      let account = accounts.find((a: any) => typeof a.value?.email === "string" && a.value.email.toLowerCase() === cleanEmail);
+      if (!account && cleanEmail === ADMIN_EMAIL) {
+        const passwordHash = await hashPassword(ADMIN_PASSWORD);
+        const adminValue = { name: ADMIN_NAME, email: ADMIN_EMAIL, birthDate: "", passwordHash, isAdmin: true, isClinicAccount: false, createdAt: new Date().toISOString() };
+        const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `account-${Date.now()}`;
+        const created = await callApi("records.create", { collection: "clinic_accounts", value: adminValue, idempotency_key: idempotencyKey });
+        account = created;
+      }
+      if (!account) {
+        setForgotStatus("Não encontramos conta com esse e-mail. Use Criar conta.");
+        setForgotError(true);
+        setForgotBusy(false);
+        return;
+      }
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const value = { ...account.value, resetCode: code, resetCodeCreatedAt: new Date().toISOString() };
+      await callApi("records.replace", { collection: "clinic_accounts", id: String(account.id), value });
+      setForgotAccountId(String(account.id));
+      setForgotAccountValue(value);
+      setForgotCodeInput("");
+      setForgotNewPassword("");
+      setForgotConfirmPassword("");
+      setForgotStep("reset");
+      setForgotStatus(`Enviamos uma mensagem para ${cleanEmail} com o código para redefinir sua senha. Verifique sua caixa de entrada e também o spam.`);
+      setForgotError(false);
+      const subject = "Redefinir sua senha - Estética Francieli";
+      const body = `Seu código para redefinir a senha é: ${code}. Volte para o site, digite o código e crie sua nova senha.`;
+      const mailto = `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(mailto, "_blank", "noopener");
+    } catch (err) {
+      setForgotStatus(`Não foi possível verificar o e-mail agora. ${err instanceof Error ? err.message : String(err)}`);
+      setForgotError(true);
+    } finally {
+      setForgotBusy(false);
+    }
+  }
+
+  async function handleResendForgotCode() {
+    setForgotStatus(""); setForgotError(false);
+    const cleanEmail = forgotEmail.replace(/\s+/g, "").trim().toLowerCase();
+    if (!forgotAccountId || !forgotAccountValue) { setForgotStatus("Informe o e-mail novamente para reenviar a mensagem."); setForgotError(true); return; }
+    setForgotBusy(true);
+    try {
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      const value = { ...forgotAccountValue, resetCode: code, resetCodeCreatedAt: new Date().toISOString() };
+      await callApi("records.replace", { collection: "clinic_accounts", id: forgotAccountId, value });
+      setForgotAccountValue(value);
+      setForgotCodeInput("");
+      setForgotStatus(`Enviamos uma mensagem para ${cleanEmail} com o código para redefinir sua senha. Verifique sua caixa de entrada e também o spam.`);
+      setForgotError(false);
+      const subject = "Redefinir sua senha - Estética Francieli";
+      const body = `Seu código para redefinir a senha é: ${code}. Volte para o site, digite o código e crie sua nova senha.`;
+      const mailto = `mailto:${cleanEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(mailto, "_blank", "noopener");
+    } catch (err) {
+      setForgotStatus(`Não foi possível reenviar a mensagem agora. ${err instanceof Error ? err.message : String(err)}`);
+      setForgotError(true);
+    } finally {
+      setForgotBusy(false);
+    }
+  }
+
+  async function handleResetPasswordSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setForgotStatus(""); setForgotError(false);
+    if (!forgotAccountId || !forgotAccountValue) { setForgotStatus("Não foi possível identificar a conta. Volte e informe o e-mail novamente."); setForgotError(true); return; }
+    const cleanCode = forgotCodeInput.replace(/\D/g, "").trim();
+    if (cleanCode.length !== 6) { setForgotStatus("Informe o código de 6 dígitos que enviamos para o seu e-mail."); setForgotError(true); return; }
+    if (String(forgotAccountValue.resetCode || "") !== cleanCode) { setForgotStatus("Código incorreto. Confira o código enviado para o seu e-mail ou use Reenviar mensagem."); setForgotError(true); return; }
+    if (forgotNewPassword.length < 6) { setForgotStatus("A nova senha precisa ter pelo menos 6 caracteres."); setForgotError(true); return; }
+    if (forgotNewPassword !== forgotConfirmPassword) { setForgotStatus("A confirmação não confere com a nova senha."); setForgotError(true); return; }
+    setForgotBusy(true);
+    try {
+      const passwordHash = await hashPassword(forgotNewPassword);
+      const value: any = { ...forgotAccountValue, passwordHash };
+      delete value.resetCode;
+      delete value.resetCodeCreatedAt;
+      await callApi("records.replace", { collection: "clinic_accounts", id: forgotAccountId, value });
+      const savedEmail = forgotEmail.replace(/\s+/g, "").trim().toLowerCase();
+      setShowForgot(false);
+      setForgotStep("email");
+      setForgotAccountId(null);
+      setForgotAccountValue(null);
+      setForgotCodeInput("");
+      setForgotNewPassword("");
+      setForgotConfirmPassword("");
+      setForgotStatus("");
+      setAuthTab("login");
+      setAuthEmail(savedEmail);
+      setAuthPassword("");
+      setAuthStatus("Senha redefinida. Entre com sua nova senha.");
+      setAuthError(false);
+    } catch (err) {
+      setForgotStatus(`Não foi possível salvar a nova senha agora. ${err instanceof Error ? err.message : String(err)}`);
+      setForgotError(true);
+    } finally {
+      setForgotBusy(false);
+    }
+  }
+
+  function handleBackToLogin() {
+    setShowForgot(false);
+    setForgotStep("email");
+    setForgotStatus("");
+    setForgotError(false);
+    setForgotAccountId(null);
+    setForgotAccountValue(null);
+    setForgotCodeInput("");
+    setForgotNewPassword("");
+    setForgotConfirmPassword("");
+    setAuthTab("login");
+  }
+
+  async function handleSignContract(e: React.FormEvent) {
+    e.preventDefault();
+    setSignStatus(""); setSignError(false); setSignedCopyStatus("");
+    const cleanName = contractName.replace(/\s+/g, " ").trim();
+    const cleanCpf = contractCpf.replace(/\D/g, "");
+    const cleanEmail = signEmail.replace(/\s+/g, "").trim().toLowerCase();
+    const cleanSignature = signSignature.replace(/\s+/g, " ").trim();
+    if (cleanName.length < 2) { setSignStatus("Informe o nome completo da paciente."); setSignError(true); return; }
+    if (!contractBirthDate) { setSignStatus("Informe sua data de nascimento."); setSignError(true); return; }
+    if (cleanCpf.length !== 11) { setSignStatus("Informe um CPF válido com 11 dígitos."); setSignError(true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) { setSignStatus("Informe um e-mail válido da paciente."); setSignError(true); return; }
+    if (cleanSignature.length < 2) { setSignStatus("Digite seu nome completo como assinatura."); setSignError(true); return; }
+    if (!signAgreed) { setSignStatus("Marque a opção “Li e concordo com o contrato” para assinar."); setSignError(true); return; }
+    const now = new Date();
+    const dateText = now.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
+    const signed = `${filledContract}\n\n--- CONTRATO ASSINADO ---\nNome completo da paciente: ${cleanName}\nData de nascimento: ${contractBirthDate ? formatDateBr(contractBirthDate) : ""}\nCPF: ${cleanCpf}\nE-mail da paciente: ${cleanEmail}\nAssinatura: ${cleanSignature}\nData da assinatura: ${dateText}\nLi e concordo com o contrato: Sim`;
+    const value = { text: signed, status: "assinado", name: cleanName, cpf: cleanCpf, email: cleanEmail, signature: cleanSignature, signedAt: now.toISOString(), updatedAt: now.toISOString() };
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `signed-contract-${Date.now()}`;
+    setSignBusy(true);
+    try {
+      await callApi("records.create", { collection: "contract", value, idempotency_key: idempotencyKey });
+    } catch (err) {
+      setSignBusy(false);
+      setSignStatus(`Não foi possível salvar o contrato assinado agora. ${err instanceof Error ? err.message : String(err)}`);
+      setSignError(true);
+      return;
+    }
+    setSignBusy(false);
+    setSignedText(signed);
+    const subject = `Contrato assinado - ${cleanName}`;
+    const mailto = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(signed)}`;
+    setSignedMailto(mailto);
+    setSignStatus("Contrato assinado e pronto para enviar por e-mail. Se o e-mail não abrir, copie o texto abaixo.");
+    setSignError(false);
+    window.open(mailto, "_blank", "noopener");
+  }
+
+  function handleCopySigned() {
+    if (!signedText) return;
+    const ta = document.createElement("textarea");
+    ta.value = signedText;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      setSignedCopyStatus("Texto copiado. Cole onde precisar.");
+    } catch {
+      setSignedCopyStatus("Não foi possível copiar automaticamente. Selecione o texto abaixo.");
+    }
+    document.body.removeChild(ta);
+  }
+
+  async function handleSaveFilledContract(e: React.FormEvent) {
+    e.preventDefault();
+    setContractStatus(""); setContractStatusError(false); setCopyStatus("");
+    if (!isAdmin) { setContractStatus("Só a doutora pode editar e salvar o contrato."); setContractStatusError(true); return; }
+    const text = filledContract.trim();
+    if (text.length < 20) { setContractStatus("O contrato precisa ter pelo menos 20 caracteres."); setContractStatusError(true); return; }
+    if (text.length > 14000) { setContractStatus("O texto está acima do limite de um registro. Encurte o contrato e tente de novo."); setContractStatusError(true); return; }
+    const value = { text, updatedAt: new Date().toISOString() };
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `contract-${Date.now()}`;
+    setContractBusy(true);
+    let error: string | null = null;
+    try {
+      if (contractId) {
+        await callApi("records.replace", { collection: "contract", id: contractId, value });
+      } else {
+        const created = await callApi("records.create", { collection: "contract", value, idempotency_key: idempotencyKey });
+        if (created?.id) setContractId(String(created.id));
+      }
+    } catch (err) { error = err instanceof Error ? err.message : String(err); }
+    let reloadError: string | null = null;
+    try { await reloadContract(); } catch (err) { reloadError = err instanceof Error ? err.message : String(err); }
+    setContractBusy(false);
+    if (!error && !reloadError) {
+      setContractStatus("Modelo salvo com os dados preenchidos.");
+      setContractStatusError(false);
+    } else {
+      setContractStatus(`Não foi possível salvar o contrato agora. ${error || reloadError || ""}`);
+      setContractStatusError(true);
+    }
+  }
+
+  async function handleSaveBaseContract(e: React.FormEvent) {
+    e.preventDefault();
+    setContractStatus(""); setContractStatusError(false);
+    if (!isAdmin) { setContractStatus("Só a doutora pode editar e salvar o contrato."); setContractStatusError(true); return; }
+    const text = contractDraft.trim();
+    if (text.length < 20) { setContractStatus("O contrato precisa ter pelo menos 20 caracteres."); setContractStatusError(true); return; }
+    if (text.length > 14000) { setContractStatus("O texto está acima do limite de um registro. Encurte o contrato e tente de novo."); setContractStatusError(true); return; }
+    const value = { text, updatedAt: new Date().toISOString() };
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `contract-${Date.now()}`;
+    setContractBusy(true);
+    let error: string | null = null;
+    try {
+      if (contractId) {
+        await callApi("records.replace", { collection: "contract", id: contractId, value });
+      } else {
+        const created = await callApi("records.create", { collection: "contract", value, idempotency_key: idempotencyKey });
+        if (created?.id) setContractId(String(created.id));
+      }
+    } catch (err) { error = err instanceof Error ? err.message : String(err); }
+    let reloadError: string | null = null;
+    try { await reloadContract(); } catch (err) { reloadError = err instanceof Error ? err.message : String(err); }
+    setContractBusy(false);
+    if (!error && !reloadError) {
+      setContractText(text);
+      setContractStatus("Texto do contrato salvo. Já aparece para todos na página Contrato.");
+      setContractStatusError(false);
+    } else {
+      setContractStatus(`Não foi possível salvar o contrato agora. ${error || reloadError || ""}`);
+      setContractStatusError(true);
+    }
+  }
+
+  function handleRestoreModel() {
+    setContractDraft(DEFAULT_CONTRACT);
+    setContractStatus("Modelo original restaurado no editor. Salve para aplicar.");
+    setContractStatusError(false);
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus(""); setStatusError(false); setWaFallback("");
+    const cleanName = name.replace(/\s+/g, " ").trim();
+    const cleanPhone = phone.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+    const cleanEmail = email.replace(/\s+/g, "").trim().toLowerCase();
+    const cleanMessage = message.replace(/\s+/g, " ").trim();
+    if (cleanName.length < 2) { setStatus("Informe seu nome completo."); setStatusError(true); return; }
+    if (!/^[1-9][1-9]\d{8,9}$/.test(cleanPhone)) { setStatus("Informe um WhatsApp válido com DDD, por exemplo (11) 99999-9999."); setStatusError(true); return; }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) { setStatus("Informe um e-mail válido ou deixe o campo em branco."); setStatusError(true); return; }
+
+    const value: ContactValue = { name: cleanName, birthDate, phone: cleanPhone, email: cleanEmail, treatment, message: cleanMessage, createdAt: new Date().toISOString() };
+    const text = `Olá! Me chamo ${cleanName}.${birthDate ? ` Data de nascimento: ${formatDateBr(birthDate)}.` : ""} Tenho interesse em: ${treatment}. Meu WhatsApp: ${cleanPhone}.` + (cleanMessage ? ` Mensagem: ${cleanMessage}` : "");
+    const url = waLink(text);
+    const idempotencyKey = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `req-${Date.now()}-${Math.random()}`;
+
+    setBusy(true);
+    let saved = 0; let error: string | null = null;
+    try {
+      await callApi("records.create", { collection: "contact_requests", value, idempotency_key: idempotencyKey });
+      saved = 1;
+    } catch (err) { error = err instanceof Error ? err.message : String(err); }
+    let reloadError: string | null = null;
+    try { await reloadRecords(); } catch (err) { reloadError = err instanceof Error ? err.message : String(err); }
+    setBusy(false);
+
+    if (saved === 1) {
+      window.open(url, "_blank", "noopener");
+      setStatus("Pedido registrado. Abrindo o WhatsApp…");
+      setStatusError(false);
+      if (currentUser) { setName(currentUser.name); setBirthDate(currentUser.birthDate || ""); } else { setName(""); setBirthDate(""); }
+      setPhone(""); setEmail(""); setTreatment("Avaliação Geral"); setMessage("");
+      setWaFallback(url);
+    } else {
+      setStatus(`Não foi possível registrar o pedido agora${reloadError ? " e recarregar os registros" : ""}. Você ainda pode continuar pelo WhatsApp abaixo.${error ? ` (${error})` : ""}`);
+      setStatusError(true);
+      setWaFallback(url);
+    }
+  }
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <div data-safe-area-inset-root style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }} className="min-h-screen bg-[var(--porcelana)] text-[var(--wine)] overflow-x-clip">
+      <header data-safe-area-sticky-top style={{ top: "var(--safe-area-inset-top)" }} className={`sticky z-50 transition-all ${scrolled ? "bg-[rgba(247,240,236,0.92)] border-b border-[var(--line)] backdrop-blur-md" : "border-b border-transparent"}`}>
+        <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16 h-20 grid grid-cols-[1fr_auto] lg:grid-cols-[auto_1fr_auto] items-center gap-4">
+          <button type="button" onClick={() => goTo("inicio")} className="justify-self-start inline-flex items-center gap-2.5 serif text-[1.45rem] font-medium leading-none whitespace-nowrap bg-transparent border-0 cursor-pointer p-0 text-[var(--wine)]">
+            <img src={clinicaLogoUrl} alt="Logo Francieli Leão Clínica Estética" className="w-10 h-10 shrink-0 rounded-full object-cover border border-[var(--line)] bg-[var(--cream)]" /> <span className="[overflow-wrap:anywhere]">Estética Francieli</span>
+          </button>
+          <nav className="hidden lg:flex items-center justify-center gap-4 xl:gap-5 flex-wrap" aria-label="Navegação principal">
+            {PAGES.map((p) => (
+              <button key={p.id} type="button" onClick={() => goTo(p.id)} aria-current={page === p.id ? "page" : undefined} className={`bg-transparent border-0 cursor-pointer p-0 text-[0.78rem] tracking-[0.02em] whitespace-nowrap ${page === p.id ? "text-[var(--wine)] font-semibold underline underline-offset-8 decoration-[var(--champagne)]" : "text-[var(--muted)] hover:text-[var(--wine)]"}`}>{p.label}</button>
+            ))}
+          </nav>
+          <div className="hidden lg:flex items-center justify-end gap-3">
+            {currentUser ? (
+              <>
+                <span className="text-[0.8rem] font-medium whitespace-nowrap [overflow-wrap:anywhere]">Olá, {currentUser.name.split(" ")[0]}</span>
+                {isAdmin && <button type="button" className="btn !h-[38px] !px-5 !text-[0.8rem] btn-dark whitespace-nowrap" onClick={() => goTo("painel")}>Editar site e contrato</button>}
+                <button type="button" className="btn !h-[38px] !px-5 !text-[0.8rem] btn-outline whitespace-nowrap" onClick={handleLogout}>Sair</button>
+              </>
+            ) : (
+              <button type="button" className="btn !h-[38px] !px-5 !text-[0.8rem] btn-outline whitespace-nowrap" onClick={() => goTo("area")}>Entrar</button>
+            )}
+            <a className="btn btn-dark !h-[44px] whitespace-nowrap !px-5 !text-[0.8rem]" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">Agendar avaliação</a>
+          </div>
+          <button type="button" className="lg:hidden justify-self-end inline-flex items-center justify-center w-11 h-11 p-2 bg-transparent border-0 cursor-pointer" onClick={() => setMenuOpen(true)} aria-label="Abrir menu" aria-expanded={menuOpen}>
+            <Menu className="w-6 h-6" />
+          </button>
+        </div>
+      </header>
+
+      {menuOpen && (
+        <div className="fixed inset-0 z-[120] overflow-y-auto bg-[var(--wine)] text-[var(--porcelana)] pt-[max(1rem,var(--safe-area-inset-top))] pb-8">
+          <div className="min-h-full flex flex-col px-5 sm:px-8">
+            <div className="flex items-center justify-between h-20 shrink-0">
+              <span className="inline-flex items-center gap-2.5 serif text-[1.3rem] font-medium whitespace-nowrap"><img src={clinicaLogoUrl} alt="Logo Francieli Leão Clínica Estética" className="w-10 h-10 shrink-0 rounded-full object-cover border border-[rgba(247,240,236,0.35)] bg-[var(--cream)]" /> Estética Francieli</span>
+              <button type="button" className="inline-flex items-center justify-center w-11 h-11 p-1 bg-transparent border-0 cursor-pointer text-[var(--porcelana)]" onClick={closeMenu} aria-label="Fechar menu"><X className="w-6 h-6" /></button>
+            </div>
+            <ul className="list-none m-0 p-0 mt-6 flex-1">
+              {PAGES.map((p) => (
+                <li key={p.id} className="border-b border-[rgba(247,240,236,0.15)]"><button type="button" className={`block w-full text-left py-5 serif text-[1.9rem] font-light leading-[1.15] bg-transparent border-0 cursor-pointer text-[var(--porcelana)] ${page === p.id ? "italic text-[var(--champagne)]" : ""}`} onClick={() => goTo(p.id)}>{p.label}</button></li>
+              ))}
+              {isAdmin && (
+                <li className="border-b border-[rgba(247,240,236,0.15)]"><button type="button" className={`block w-full text-left py-5 serif text-[1.9rem] font-light leading-[1.15] bg-transparent border-0 cursor-pointer text-[var(--porcelana)] ${page === "painel" ? "italic text-[var(--champagne)]" : ""}`} onClick={() => goTo("painel")}>Editar site e contrato</button></li>
+              )}
+            </ul>
+            <div className="grid gap-3 pt-10 shrink-0">
+              {currentUser ? (
+                <>
+                  <p className="m-0 text-[1rem] [overflow-wrap:anywhere]">Olá, {currentUser.name}</p>
+                  <button type="button" className="btn border border-[rgba(247,240,236,0.35)] text-[var(--porcelana)] w-full" onClick={handleLogout}>Sair</button>
+                </>
+              ) : (
+                <button type="button" className="btn border border-[rgba(247,240,236,0.35)] text-[var(--porcelana)] w-full" onClick={() => { closeMenu(); goTo("area"); }}>Entrar</button>
+              )}
+              <button type="button" className="btn bg-[var(--porcelana)] text-[var(--wine)] w-full" onClick={() => { closeMenu(); goTo("contato"); }}>Agendar avaliação</button>
+              <a className="btn border border-[rgba(247,240,236,0.35)] text-[var(--porcelana)] w-full" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">Falar no WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <main>
+        {page === "inicio" && (
+          <>
+            {siteSettings.notice.trim() && (
+              <div className="bg-[var(--wine)] text-[var(--porcelana)]">
+                <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16 py-3 flex items-center justify-center text-center">
+                  <p className="m-0 text-[0.88rem] leading-[1.5] [overflow-wrap:anywhere]">{siteSettings.notice}</p>
+                </div>
+              </div>
+            )}
+            <section>
+              <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16 grid lg:grid-cols-2 items-center gap-12 lg:gap-16 pt-10 lg:pt-16 pb-20 lg:pb-24">
+                <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0">
+                  <p className="eyebrow">Estética avançada · São Paulo</p>
+                  <h1 className="mt-6 text-[clamp(2.5rem,10vw,4.6rem)] leading-[0.98]">{renderHeroTitle()}</h1>
+                  <p className="mt-7 max-w-[42ch] text-[1rem] leading-[1.65] text-[var(--muted)] [overflow-wrap:anywhere]">{siteSettings.heroSubtitle}</p>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 mt-10">
+                    <a className="btn btn-dark" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">Agendar avaliação</a>
+                    <button type="button" className="link-underline self-start sm:self-center bg-transparent border-0 border-b cursor-pointer p-0 pb-1" onClick={() => goTo("tratamentos")}>Ver tratamentos</button>
+                  </div>
+                </Reveal>
+                <Reveal delay={0.1} className="w-full">
+                  <figure className="relative m-0 mx-auto w-full max-w-[520px] lg:max-w-none">
+                    <img src={clinicaLogoUrl} alt="Logo Francieli Leão Clínica Estética" className="arch h-[420px] sm:h-[540px] w-full object-contain bg-[var(--cream)] p-6 sm:p-10" />
+                    <div className="absolute left-4 sm:-left-4 bottom-8 grid place-items-center w-24 h-24 sm:w-[124px] sm:h-[124px] rounded-full border border-[var(--champagne)] bg-[var(--porcelana)] text-center">
+                      <div><strong className="block serif text-[1.9rem] sm:text-[2.5rem] font-normal leading-none">5,0</strong><span className="block mt-1 text-[0.55rem] sm:text-[0.6rem] uppercase tracking-[0.14em] text-[var(--muted)]">no Google</span><small className="block text-[0.5rem] sm:text-[0.58rem] text-[var(--muted)]">+500 clientes</small></div>
+                    </div>
+                  </figure>
+                </Reveal>
+              </div>
+            </section>
+
+            <section className="py-[clamp(3rem,7vw,6rem)]">
+              <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+                <Reveal className="max-w-[60ch]">
+                  <p className="eyebrow">Tratamentos em destaque</p>
+                  <h2 className="mt-4 max-w-[18ch] text-[clamp(2.1rem,7vw,3.4rem)]">Comece pelo que combina com você</h2>
+                  <p className="mt-6 max-w-[46ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">Três protocolos para conhecer a clínica. Na página de tratamentos estão todos os cinco, com foto e descrição completa.</p>
+                </Reveal>
+                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 mt-12 items-stretch">
+                  {treatments.slice(0, 3).map((t, i) => (
+                    <Reveal key={t.id} delay={i * 0.08} className="h-full">
+                      <article className="flex flex-col h-full">
+                        <img src={imageForKey(t.imageKey)} alt={t.name} className="arch h-[320px] sm:h-[380px] w-full object-cover shrink-0" />
+                        <div className="flex flex-col flex-1 pt-6">
+                          <h3 className="text-[1.7rem] font-medium leading-[1.1] [overflow-wrap:anywhere]">{t.name}</h3>
+                          <p className="mt-2 text-[0.9rem] leading-[1.65] text-[var(--muted)] flex-1 [overflow-wrap:anywhere]">{t.desc}</p>
+                          <p className="mt-5 text-[0.6rem] uppercase tracking-[0.16em] text-[var(--champagne)] [overflow-wrap:anywhere]">{t.priceLabel}</p>
+                          <a className="inline-flex self-start gap-1.5 mt-3 pb-1 border-b border-[var(--line)] text-[0.8rem] font-medium hover:text-[var(--champagne)] hover:border-[var(--champagne)]" href={waLink(`Olá! Gostaria de saber mais sobre: ${t.name}.`)} target="_blank" rel="noopener">Saber mais <span aria-hidden="true">→</span></a>
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+                <Reveal className="mt-10"><button type="button" className="btn btn-outline" onClick={() => goTo("tratamentos")}>Ver todos os tratamentos <ArrowRight className="w-4 h-4" /></button></Reveal>
+              </div>
+            </section>
+
+            <section className="border-y border-[rgba(59,31,37,0.15)] bg-[var(--blush)] py-[clamp(3.5rem,7vw,6rem)]">
+              <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+                <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10">
+                  <div className="max-w-[640px]">
+                    <p className="eyebrow">Monte seu pacote</p>
+                    <h2 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)] leading-[1.02]">Escolha seus tratamentos e receba um <em>valor personalizado</em></h2>
+                    <p className="mt-5 max-w-[46ch] text-[0.92rem] leading-[1.65] text-[var(--muted)]">Selecione quantos tratamentos você quiser. A Francieli avalia a sua escolha e envia o valor do pacote, sem compromisso.</p>
+                  </div>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 shrink-0 lg:pb-1">
+                    <button type="button" className="btn btn-dark" onClick={() => goTo("pacote")}>Montar meu pacote</button>
+                    <button type="button" className="btn btn-outline" onClick={() => goTo("tratamentos")}>Ver tratamentos</button>
+                  </div>
+                </Reveal>
+              </div>
+            </section>
+
+            <section className="py-[clamp(3.5rem,7vw,6rem)]">
+              <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+                <Reveal>
+                  <blockquote className="max-w-[46rem] mx-auto text-center"><p className="serif text-[clamp(1.4rem,4vw,2rem)] font-light italic leading-[1.35] [overflow-wrap:anywhere]">“{siteSettings.quote}”</p><cite className="block mt-4 not-italic text-[0.62rem] uppercase tracking-[0.18em] text-[var(--muted)]">Estética Francieli</cite></blockquote>
+                </Reveal>
+                <Reveal className="mt-10 text-center"><a className="btn btn-dark" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">Agendar avaliação</a></Reveal>
+              </div>
+            </section>
+          </>
+        )}
+
+        {page === "tratamentos" && (
+          <section className="py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+              <Reveal className="max-w-[60ch]">
+                <p className="eyebrow">Tratamentos</p>
+                <h1 className="mt-4 max-w-[18ch] text-[clamp(2.1rem,7vw,3.75rem)]">Serviços especializados</h1>
+                <p className="mt-6 max-w-[46ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">Protocolos pensados para o seu tipo de pele e para os seus objetivos, sempre com avaliação individual antes de cada procedimento.</p>
+                <div className="h-px w-full mt-10 bg-[var(--line)]" />
+              </Reveal>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12 lg:gap-y-16 mt-12 items-stretch">
+                {treatments.map((t, i) => (
+                  <Reveal key={t.id} delay={(i % 3) * 0.08} className="h-full">
+                    <article className="flex flex-col h-full">
+                      <img src={imageForKey(t.imageKey)} alt={t.name} className="arch h-[320px] sm:h-[400px] w-full object-cover shrink-0" />
+                      <div className="flex flex-col flex-1 pt-6">
+                        <h3 className="text-[1.7rem] font-medium leading-[1.1] [overflow-wrap:anywhere]">{t.name}</h3>
+                        <p className="mt-2 text-[0.9rem] leading-[1.65] text-[var(--muted)] flex-1 [overflow-wrap:anywhere]">{t.desc}</p>
+                        <p className="mt-5 text-[0.6rem] uppercase tracking-[0.16em] text-[var(--champagne)] [overflow-wrap:anywhere]">{t.priceLabel}</p>
+                        <a className="inline-flex self-start gap-1.5 mt-3 pb-1 border-b border-[var(--line)] text-[0.8rem] font-medium hover:text-[var(--champagne)] hover:border-[var(--champagne)]" href={waLink(`Olá! Gostaria de saber mais sobre: ${t.name}.`)} target="_blank" rel="noopener">Saber mais <span aria-hidden="true">→</span></a>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+                <Reveal className="sm:col-span-2 lg:col-span-1 h-full">
+                  <div className="h-full min-h-[320px] sm:min-h-[400px] rounded-[24px] bg-[var(--blush)] p-7 flex flex-col justify-between">
+                    <Sparkles className="w-6 h-6 text-[var(--champagne)] shrink-0" />
+                    <div className="pt-10"><h3 className="text-[1.8rem] leading-[1.1]">Não sabe por onde começar?</h3><p className="mt-3 text-[0.9rem] leading-[1.65] text-[var(--muted)]">A avaliação indica o protocolo ideal para o seu momento, sem compromisso.</p><a className="btn btn-dark mt-6" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">Agendar avaliação <ArrowRight className="w-4 h-4" /></a></div>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {page === "pacote" && (
+          <section className="py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16 grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-16 items-start">
+              <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none">
+                <p className="eyebrow">Monte seu pacote</p>
+                <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Escolha seus tratamentos e receba um <em>valor personalizado</em></h1>
+                <p className="mt-6 max-w-[46ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">Marque os tratamentos que você quer, escolha a data preferida e envie tudo pronto para o WhatsApp da clínica. A Francieli avalia a sua escolha e envia o valor do pacote, sem compromisso.</p>
+                <div className="mt-10 rounded-[24px] bg-[var(--blush)] p-6 sm:p-7">
+                  <p className="m-0 text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">Seu pacote</p>
+                  {selectedTreatments.length === 0 ? <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Nenhum tratamento marcado ainda.</p> : (
+                    <ul className="list-none m-0 mt-3 p-0 grid gap-2">{selectedTreatments.map((n) => <li key={n} className="flex items-center gap-2 text-[0.92rem]"><Check className="w-4 h-4 text-[var(--champagne)] shrink-0" /> <span className="[overflow-wrap:anywhere]">{n}</span></li>)}</ul>
+                  )}
+                  <p className="m-0 mt-4 text-[0.85rem] text-[var(--muted)]">Data preferida: {packageDate ? formatDateBr(packageDate) : "a combinar"}</p>
+                  <p className="m-0 mt-1 text-[0.85rem] text-[var(--muted)]">{selectedTreatments.length} tratamento{selectedTreatments.length === 1 ? "" : "s"} selecionado{selectedTreatments.length === 1 ? "" : "s"}</p>
+                </div>
+              </Reveal>
+              <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none">
+                <form onSubmit={handlePackageSubmit} noValidate>
+                  <fieldset className="border-0 p-0 m-0">
+                    <legend className="text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">Tratamentos que você quer</legend>
+                    <div className="grid gap-3 mt-4">
+                      {treatments.map((t) => {
+                        const checked = selectedTreatments.includes(t.name);
+                        return (
+                          <label key={t.id} className={`flex items-start gap-3 rounded-[16px] border p-4 cursor-pointer ${checked ? "border-[var(--champagne)] bg-[var(--cream)]" : "border-[var(--line)]"}`}>
+                            <input type="checkbox" className="mt-1 w-5 h-5 accent-[#b8925a] shrink-0" checked={checked} onChange={() => handleTogglePackageTreatment(t.name)} />
+                            <span><span className="block font-medium [overflow-wrap:anywhere]">{t.name}</span><span className="block mt-1 text-[0.85rem] leading-[1.6] text-[var(--muted)]">{t.desc}</span><span className="block mt-1 text-[0.85rem] font-medium">Valor: {t.priceLabel}</span></span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                  <div className="grid gap-6 mt-8">
+                    <div className="field"><label htmlFor="package-name">Seu nome</label><input id="package-name" maxLength={80} placeholder="Como podemos te chamar?" value={packageName} onChange={(e) => setPackageName(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                    <div className="field"><label htmlFor="package-birth">Data de nascimento</label><input id="package-birth" type="date" value={packageBirthDate} onChange={(e) => setPackageBirthDate(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                    <div className="field"><label htmlFor="package-date">Data preferida</label><input id="package-date" type="date" value={packageDate} onChange={(e) => setPackageDate(e.target.value)} /></div>
+                  </div>
+                  <div className="flex flex-wrap gap-3 mt-8">
+                    <button className="btn btn-dark" type="submit" disabled={selectedTreatments.length === 0}>Enviar pacote no WhatsApp</button>
+                    <button className="btn btn-outline" type="button" onClick={() => { setSelectedTreatments([]); setPackageDate(""); setPackageName(""); setPackageStatus("Seleção limpa."); }}>Limpar seleção</button>
+                  </div>
+                  {packageStatus && <p className="m-0 mt-4 text-[0.85rem] text-[var(--muted)]" role="status">{packageStatus}</p>}
+                  <p className="m-0 mt-3 text-[0.8rem] text-[var(--muted)]">O valor final é definido na avaliação, após a clínica confirmar o seu pacote.</p>
+                </form>
+              </Reveal>
+            </div>
+          </section>
+        )}
+
+        {page === "sobre" && (
+          <section className="py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+              <div className="grid lg:grid-cols-2 items-center gap-12 lg:gap-16">
+                <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none"><img src={clinicaLogoUrl} alt="Logo Francieli Leão Clínica Estética" className="arch h-[340px] sm:h-[460px] w-full object-contain bg-[var(--cream)] p-6 sm:p-10" /></Reveal>
+                <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none">
+                  <p className="eyebrow">Sobre a clínica</p>
+                  <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Cuidado e <em>excelência</em> em cada detalhe</h1>
+                  <p className="mt-6 max-w-[44ch] text-[0.95rem] leading-[1.65] text-[rgba(59,31,37,0.85)] [overflow-wrap:anywhere]">{siteSettings.aboutText1}</p>
+                  <p className="mt-5 max-w-[44ch] text-[0.95rem] leading-[1.65] text-[rgba(59,31,37,0.85)] [overflow-wrap:anywhere]">{siteSettings.aboutText2}</p>
+                  <div className="grid grid-cols-3 gap-6 sm:gap-8 mt-10">
+                    {[["500+","Clientes atendidas"],["15+","Tratamentos"],["100%","Personalizado"]].map(([n,l]) => (
+                      <div key={l} className="pt-5 border-t border-[var(--champagne)]"><strong className="block serif text-[clamp(2rem,6vw,3.2rem)] font-light leading-none">{n}</strong><span className="block mt-2 text-[0.6rem] uppercase tracking-[0.16em] leading-[1.6] text-[var(--muted)]">{l}</span></div>
+                    ))}
+                  </div>
+                </Reveal>
+              </div>
+              <Reveal className="mt-16">
+                <h2 className="text-[clamp(1.7rem,4vw,2.4rem)]">Diferenciais da clínica</h2>
+                <ul className="list-none m-0 mt-6 p-0 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[["Avaliação individual","Cada protocolo começa com uma avaliação do seu momento, da sua pele e dos seus objetivos."],["Atendimento personalizado","Nada de protocolo pronto: o cuidado é desenhado para você."],["Ambiente acolhedor","Um espaço calmo e sofisticado para você relaxar durante cada sessão."],["Técnica e higiene","Materiais adequados, registro das sessões e orientações claras antes e depois."]].map(([title, desc]) => (
+                    <li key={title} className="rounded-[20px] border border-[var(--line)] bg-[var(--cream)] p-6"><Check className="w-5 h-5 text-[var(--champagne)]" /><h3 className="mt-3 text-[1.3rem] leading-[1.15]">{title}</h3><p className="m-0 mt-2 text-[0.88rem] leading-[1.65] text-[var(--muted)]">{desc}</p></li>
+                  ))}
+                </ul>
+              </Reveal>
+              <Reveal className="mt-12"><a className="btn btn-dark" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">Agendar avaliação</a></Reveal>
+            </div>
+          </section>
+        )}
+
+        {page === "fidelidade" && (
+          <section className="bg-[var(--wine)] text-[var(--porcelana)] py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+              <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-start">
+                <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none">
+                  <p className="eyebrow !text-[var(--champagne)]">Fidelidade</p>
+                  <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Sua fidelidade é recompensada</h1>
+                  <p className="mt-5 max-w-[42ch] text-[0.92rem] leading-[1.65] text-[var(--rose-muted)]">1 tratamento feito = 1 visto. Você escolhe o tratamento, faz, registra aqui e ganha o visto. O visto não é marcado só clicando nele: ele só é preenchido quando você registra o tratamento que fez. Ao completar 10 vistos, a próxima sessão é por nossa conta.</p>
+                  <ul className="list-none m-0 mt-10 p-0">
+                    {[["01","Escolha o tratamento","Você escolhe","Escolha o tratamento da sua preferência, entre os tratamentos da clínica."],["02","Faça o tratamento","1 tratamento = 1 visto","Faça o tratamento na clínica na data combinada."],["03","Registre aqui","Visto preenchido","Registre o tratamento feito com a data. O próximo visto vazio é preenchido na hora e fica no seu histórico."],["04","Cartão completo","Sessão gratuita","Ao completar 10 vistos, sua próxima sessão é por nossa conta. Fale com a doutora para resgatar."]].map(([num,title,badge,desc]) => (
+                      <li key={num} className="flex gap-5 py-5 border-t border-[rgba(247,240,236,0.2)] last:border-b">
+                        <span className="serif italic text-[1.6rem] leading-none text-[var(--champagne)] shrink-0">{num}</span>
+                        <div><h2 className="text-[1.2rem] font-medium leading-[1.2]">{title}</h2><b className="block mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-[var(--champagne)]">{badge}</b><p className="mt-2 text-[0.88rem] leading-[1.6] text-[var(--rose-muted)]">{desc}</p></div>
+                      </li>
+                    ))}
+                  </ul>
+                  <a className="btn mt-8 border border-[rgba(247,240,236,0.35)] text-[var(--porcelana)] hover:border-[var(--champagne)] hover:text-[var(--champagne)]" href={waLink("Olá! Quero começar meu cartão fidelidade.")} target="_blank" rel="noopener">Começar meu cartão</a>
+                </Reveal>
+                <Reveal delay={0.1} className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none lg:pt-2">
+                  <div className="p-6 sm:p-10 rounded-[28px] bg-[var(--blush)] text-[var(--wine)] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]">
+                    <div className="flex items-baseline justify-between gap-4"><h2 className="text-[1.6rem] font-medium">Meu cartão</h2><small className="text-[0.58rem] uppercase tracking-[0.16em] text-[var(--muted)]">{stampCount} de 10 vistos</small></div>
+                    <div className="grid grid-cols-5 justify-items-center gap-3 mt-7" aria-label={`Cartão fidelidade com ${stampCount} de 10 vistos preenchidos`}>
+                      {stamps.map((filled, i) => (
+                        <span key={i} aria-label={`Visto ${i + 1}${filled ? ` — ${patientLoyaltyEntries[i]?.value?.treatment || ""}` : " — vazio"}`} className={`grid place-items-center w-11 h-11 sm:w-12 sm:h-12 rounded-full border text-[0.7rem] ${filled ? "border-[var(--champagne)] bg-[var(--champagne)] text-[var(--porcelana)] text-[0.9rem]" : "border-[var(--line)] text-[var(--muted)]"}`}>{filled ? "✓" : i + 1}</span>
+                      ))}
+                    </div>
+                    <p className="mt-7 text-[0.85rem] leading-[1.65] text-[var(--muted)]">{stampCount >= 10 ? "Parabéns! Você completou 10 vistos e ganhou sua sessão gratuita." : "Cada visto é preenchido quando você registra um tratamento feito. O visto não é marcado só clicando nele."}</p>
+                    <div className="mt-7 pt-6 border-t border-[var(--line)]">
+                      <h3 className="text-[1.4rem] leading-[1.15]">Registrar tratamento feito</h3>
+                      {!currentUser ? (
+                        <div className="mt-4">
+                          <p className="m-0 text-[0.92rem] leading-[1.65] text-[var(--muted)]">Faça login para registrar seus tratamentos e marcar seus vistos.</p>
+                          <div className="flex flex-wrap gap-3 mt-5">
+                            <button type="button" className="btn btn-dark !h-[44px]" onClick={() => { setAuthTab("login"); goTo("area"); }}>Entrar</button>
+                            <button type="button" className="btn btn-outline !h-[44px]" onClick={() => { setAuthTab("signup"); goTo("area"); }}>Criar conta</button>
+                          </div>
+                        </div>
+                      ) : stampCount >= 10 ? (
+                        <div className="mt-4">
+                          <p className="m-0 text-[0.92rem] leading-[1.65] text-[var(--muted)]">Parabéns! Você completou 10 vistos e ganhou sua sessão gratuita.</p>
+                          <a className="btn btn-dark !h-[44px] mt-5" href={waLink("Olá! Completei 10 vistos no cartão fidelidade e quero resgatar minha sessão gratuita.")} target="_blank" rel="noopener">Falar com a doutora no WhatsApp</a>
+                        </div>
+                      ) : (
+                        <form className="mt-4" onSubmit={handleRegisterTreatment} noValidate>
+                          <div className="grid gap-6">
+                            <div className="field"><label htmlFor="loyalty-name">Nome</label><input id="loyalty-name" maxLength={80} placeholder="Seu nome completo" value={loyaltyName} onChange={(e) => setLoyaltyName(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                            <div className="field"><label htmlFor="loyalty-birth">Data de nascimento</label><input id="loyalty-birth" type="date" value={loyaltyBirthDate} onChange={(e) => setLoyaltyBirthDate(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                            <div className="field"><label htmlFor="loyalty-treatment">Tratamento que você fez</label><select id="loyalty-treatment" value={loyaltyTreatment} onChange={(e) => { setLoyaltyTreatment(e.target.value); setLoyaltyStatus(""); }}><option value="">Escolha o tratamento</option>{treatments.map((t) => <option key={t.id} value={t.name}>{t.name}</option>)}<option value="Outro">Outro</option></select></div>
+                            {loyaltyTreatment === "Outro" && (
+                              <div className="field"><label htmlFor="loyalty-other">Qual tratamento você fez?</label><input id="loyalty-other" maxLength={80} placeholder="Escreva o nome do tratamento" value={loyaltyOther} onChange={(e) => setLoyaltyOther(e.target.value)} /></div>
+                            )}
+                            <div className="field"><label htmlFor="loyalty-date">Data em que fez</label><input id="loyalty-date" type="date" value={loyaltyDate} onChange={(e) => setLoyaltyDate(e.target.value)} /></div>
+                          </div>
+                          <button className="btn btn-dark mt-6" type="submit" disabled={loyaltyBusy}>{loyaltyBusy ? "Registrando…" : "Registrar tratamento feito"}</button>
+                          {loyaltyStatus && <p className={`m-0 mt-4 text-[0.85rem] leading-[1.5] ${loyaltyError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{loyaltyStatus}</p>}
+                        </form>
+                      )}
+                      {currentUser && stampCount >= 10 && loyaltyStatus && <p className="m-0 mt-4 text-[0.85rem] text-[var(--muted)]" role="status">{loyaltyStatus}</p>}
+                    </div>
+                    <div className="mt-7 pt-6 border-t border-[var(--line)]">
+                      <h3 className="text-[1.4rem] leading-[1.15]">Histórico de tratamentos</h3>
+                      {!currentUser ? (
+                        <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Faça login para ver seus tratamentos registrados.</p>
+                      ) : patientLoyaltyEntries.length === 0 ? (
+                        <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Nenhum tratamento registrado ainda.</p>
+                      ) : (
+                        <ul className="list-none m-0 mt-4 p-0 grid gap-3">
+                          {patientLoyaltyEntries.map((r: any) => (
+                            <li key={String(r.id)} className="py-3 border-t border-[var(--line)] first:border-t-0 first:pt-0">
+                              <p className="m-0 font-medium [overflow-wrap:anywhere]">Visto {r.value?.stampNumber} - {String(r.value?.treatment || "")} - {r.value?.date ? formatDateBr(String(r.value.date)) : ""}</p>
+                              <p className="m-0 mt-1 text-[0.82rem] text-[var(--muted)]">{r.value?.status === "confirmado" ? "Confirmado pela clínica" : "Registrado"}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <div className="flex flex-wrap gap-3 mt-5">
+                        <button type="button" className="btn btn-outline !h-[44px]" onClick={() => goTo("contato")}>Agendar visita</button>
+                      </div>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+              <Reveal>
+                <blockquote className="max-w-[46rem] mx-auto mt-16 lg:mt-20 text-center"><p className="serif text-[clamp(1.4rem,4vw,2rem)] font-light italic leading-[1.35] [overflow-wrap:anywhere]">“{siteSettings.quote}”</p><cite className="block mt-4 not-italic text-[0.62rem] uppercase tracking-[0.18em] text-[var(--rose-muted)]">Estética Francieli</cite></blockquote>
+              </Reveal>
+            </div>
+          </section>
+        )}
+
+        {page === "contato" && (
+          <section className="py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16 grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-16 items-start">
+              <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none">
+                <p className="eyebrow">Contato</p>
+                <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Agende sua <em>avaliação</em></h1>
+                <p className="mt-6 max-w-[46ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">Entre em contato para tirar dúvidas ou agendar seu horário. Respondemos rapidamente pelo WhatsApp.</p>
+                <dl className="mt-10 m-0">
+                  {[["WhatsApp", <a key="w" className="hover:text-[var(--champagne)]" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">{contact.phoneDisplay}</a>],["E-mail", <a key="e" className="hover:text-[var(--champagne)] [overflow-wrap:anywhere]" href={mailtoLink}>{contact.email}</a>],["Endereço", <span key="a">{contact.address}</span>],["Horário", <span key="h">{contact.hours}</span>]].map(([term, value]) => (
+                    <div key={term as string} className="py-5 border-t border-[var(--line)] last:border-b"><dt className="text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">{term}</dt><dd className="m-0 mt-1.5 serif text-[clamp(1.2rem,2.4vw,1.7rem)] leading-[1.25] [overflow-wrap:anywhere]">{value}</dd></div>
+                  ))}
+                </dl>
+              </Reveal>
+              <Reveal className="w-full max-w-[560px] mx-auto lg:mx-0 lg:max-w-none">
+                <form onSubmit={handleSubmit} noValidate>
+                  <div className="grid gap-6">
+                    <div className="field"><label htmlFor="name">Nome completo *</label><input id="name" name="name" maxLength={80} placeholder="Como podemos te chamar?" required value={name} onChange={(e) => setName(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                    <div className="field"><label htmlFor="birth-date">Data de nascimento</label><input id="birth-date" name="birthDate" type="date" value={birthDate} onChange={(e) => setBirthDate(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                    <div className="field"><label htmlFor="phone">WhatsApp *</label><input id="phone" name="phone" type="tel" inputMode="tel" maxLength={20} placeholder="(11) 99999-9999" required value={phone} onChange={(e) => setPhone(e.target.value)} /></div>
+                    <div className="field"><label htmlFor="email">E-mail (opcional)</label><input id="email" name="email" type="email" maxLength={120} placeholder="seu@email.com" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+                    <div className="field"><label htmlFor="treatment">Tratamento de interesse</label><select id="treatment" name="treatment" value={treatment} onChange={(e) => setTreatment(e.target.value)}><option>Avaliação Geral</option>{treatments.map((t) => <option key={t.id}>{t.name}</option>)}</select></div>
+                    <div className="field"><label htmlFor="message">Mensagem (opcional)</label><textarea id="message" name="message" rows={4} maxLength={300} placeholder="Conte um pouco sobre o que você procura" value={message} onChange={(e) => setMessage(e.target.value)} /></div>
+                  </div>
+                  <button className="btn btn-dark w-full sm:w-auto sm:px-12 mt-8" type="submit" disabled={busy}>{busy ? "Registrando…" : "Enviar e falar no WhatsApp"}</button>
+                  {savedCount !== null && !status && <p className="mt-3 text-[0.8rem] text-[var(--muted)]">Pedidos registrados: {savedCount}</p>}
+                  <p className={`min-h-[1.4em] m-0 mt-3 text-[0.85rem] leading-[1.5] ${statusError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">
+                    {status} {waFallback && <a className="font-medium text-[var(--champagne)] underline underline-offset-4" href={waFallback} target="_blank" rel="noopener">Continuar no WhatsApp</a>}
+                  </p>
+                </form>
+              </Reveal>
+            </div>
+          </section>
+        )}
+
+        {page === "contrato" && (
+          <section className="bg-[var(--blush)] py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+              <Reveal className="max-w-[60ch]">
+                <p className="eyebrow">Contrato</p>
+                <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Contrato da clínica</h1>
+                {currentUser && <p className="mt-6 max-w-[56ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">Leia o contrato abaixo e, se estiver de acordo, preencha seus dados para assinar. O texto é somente para leitura.</p>}
+                {currentUser && !contractLoaded && <p className="mt-3 text-[0.85rem] text-[var(--muted)]">Carregando contrato…</p>}
+                {contractRestricted && <p className="mt-3 text-[0.9rem] text-[#8c3b44]" role="alert">Acesso restrito. Apenas a doutora / adm pode editar o contrato.</p>}
+              </Reveal>
+              {!currentUser ? (
+                <Reveal className="mt-10">
+                  <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-6 sm:p-10 shadow-[0_20px_50px_-30px_rgba(59,31,37,0.35)]">
+                    <h2 className="text-[1.7rem] leading-[1.15]">Faça login para ver o contrato</h2>
+                    <p className="m-0 mt-3 max-w-[56ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">O contrato aparece aqui depois que você entra na sua conta, para sua segurança.</p>
+                    <div className="flex flex-wrap gap-3 mt-7">
+                      <button type="button" className="btn btn-dark" onClick={() => { setAuthTab("login"); goTo("area"); }}>Entrar</button>
+                      <button type="button" className="btn btn-outline" onClick={() => { setAuthTab("signup"); goTo("area"); }}>Criar conta</button>
+                    </div>
+                  </div>
+                </Reveal>
+              ) : (
+              <>
+              <Reveal className="mt-10">
+                <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_-30px_rgba(59,31,37,0.35)]">
+                  <h2 className="text-[1.7rem] leading-[1.15]">Seus dados</h2>
+                  <p className="m-0 mt-2 text-[0.9rem] leading-[1.65] text-[var(--muted)]">Preencha os campos para atualizar o contrato abaixo.</p>
+                  <div className="grid sm:grid-cols-2 gap-6 mt-6">
+                    <div className="field"><label htmlFor="contract-name">Nome</label><input id="contract-name" maxLength={80} placeholder="Nome completo" value={contractName} onChange={(e) => setContractName(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                    <div className="field"><label htmlFor="contract-birth">Data de nascimento</label><input id="contract-birth" type="date" value={contractBirthDate} onChange={(e) => setContractBirthDate(e.target.value)} />{currentUser && <p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Preenchido com seu login</p>}</div>
+                    <div className="field"><label htmlFor="contract-cpf">CPF</label><input id="contract-cpf" inputMode="numeric" maxLength={20} placeholder="000.000.000-00" value={contractCpf} onChange={(e) => setContractCpf(e.target.value)} /></div>
+                    <div className="field"><label htmlFor="contract-treatment">Tratamento</label><select id="contract-treatment" value={contractTreatment} onChange={(e) => setContractTreatment(e.target.value)}><option>Avaliação Geral</option>{treatments.map((t) => <option key={t.id}>{t.name}</option>)}</select></div>
+                    <div className="field"><label htmlFor="contract-value">Valor</label><input id="contract-value" readOnly aria-readonly="true" value={contractValue} /><p className="m-0 mt-1 text-[0.8rem] text-[var(--muted)]">Valor colocado pela doutora para o tratamento escolhido.</p></div>
+                    <div className="field"><label htmlFor="contract-date">Data</label><input id="contract-date" type="date" value={contractDate} onChange={(e) => setContractDate(e.target.value)} /></div>
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal className="mt-10">
+                <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_-30px_rgba(59,31,37,0.35)]">
+                  <div>
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <p className="m-0 serif text-[1.4rem] leading-tight">Prestação de serviços estéticos</p>
+                        <span className="inline-block text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)] border border-[var(--line)] rounded-full px-3 py-1.5 bg-[var(--blush)]">Somente leitura</span>
+                      </div>
+                      <p className="m-0 mt-4 text-[0.85rem] leading-[1.6] text-[var(--muted)]">Modelo — substitua depois pelo contrato oficial</p>
+                      <div className="mt-6 max-h-[520px] overflow-y-auto pr-1 sm:pr-3 border-t border-[var(--line)] pt-6">
+                        <p className="m-0 whitespace-pre-wrap text-[0.92rem] leading-[1.75] text-[var(--wine)] [overflow-wrap:anywhere]">{filledContract}</p>
+                      </div>
+                      <div className="flex flex-wrap gap-3 mt-7 pt-6 border-t border-[var(--line)]">
+                        <button className="btn btn-outline" type="button" onClick={handleCopyContract}>Copiar texto</button>
+                        <a className="btn btn-outline" href={waLink("Olá! Quero tirar uma dúvida sobre o contrato da clínica.")} target="_blank" rel="noopener">Dúvida sobre o contrato</a>
+                      </div>
+                      {copyStatus && <p className="m-0 mt-3 text-[0.85rem] text-[var(--muted)]" role="status">{copyStatus}</p>}
+                  </div>
+                </div>
+              </Reveal>
+                <Reveal className="mt-8">
+                  <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_-30px_rgba(59,31,37,0.35)]">
+                    <h2 className="text-[1.7rem] leading-[1.15]">Assinar contrato</h2>
+                    <p className="m-0 mt-2 text-[0.9rem] leading-[1.65] text-[var(--muted)]">Preencha os dados abaixo, marque que leu e concorda com o contrato e envie a versão assinada para o e-mail da clínica.</p>
+                    <form className="mt-7" onSubmit={handleSignContract} noValidate>
+                      <p className="m-0 mt-1 text-[0.9rem] leading-[1.6] text-[var(--muted)]">Nome e CPF usados na assinatura são os preenchidos em “Seus dados”, acima.</p>
+                      <div className="grid sm:grid-cols-2 gap-6 mt-6">
+                        <div className="field"><label htmlFor="sign-email">E-mail da paciente</label><input id="sign-email" type="email" maxLength={120} placeholder="seu@email.com" required value={signEmail} onChange={(e) => setSignEmail(e.target.value)} /></div>
+                        <div className="field"><label htmlFor="sign-signature">Assinatura (digitar nome completo como assinatura)</label><input id="sign-signature" maxLength={80} placeholder="Digite seu nome completo como assinatura" required value={signSignature} onChange={(e) => setSignSignature(e.target.value)} /></div>
+                      </div>
+                      <p className="m-0 mt-6 text-[0.9rem] text-[var(--muted)]">Data da assinatura: {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })} <span className="text-[0.8rem]">(automática)</span></p>
+                      <label className="flex items-start gap-3 mt-5 cursor-pointer">
+                        <input type="checkbox" className="mt-1 w-5 h-5 accent-[#b8925a] shrink-0" checked={signAgreed} onChange={(e) => setSignAgreed(e.target.checked)} />
+                        <span className="text-[0.92rem] leading-[1.6]">Li e concordo com o contrato</span>
+                      </label>
+                      <div className="flex flex-wrap gap-3 mt-7">
+                        <button className="btn btn-dark" type="submit" disabled={signBusy}>{signBusy ? "Assinando…" : "Assinar e enviar por e-mail"}</button>
+                        <button className="btn btn-outline" type="button" onClick={handleCopyContract}>Copiar texto</button>
+                      </div>
+                      {signStatus && <p className={`m-0 mt-4 text-[0.85rem] leading-[1.5] ${signError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{signStatus}</p>}
+                      {signedMailto && (
+                        <p className="m-0 mt-3 text-[0.85rem]"><a className="font-medium text-[var(--champagne)] underline underline-offset-4" href={signedMailto} target="_blank" rel="noopener">Abrir e-mail da clínica</a></p>
+                      )}
+                    </form>
+                    {signedText && (
+                      <div className="mt-7 pt-6 border-t border-[var(--line)]">
+                        <p className="m-0 text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">Texto completo para copiar</p>
+                        <div className="mt-4 max-h-[420px] overflow-y-auto pr-1 sm:pr-3">
+                          <p className="m-0 whitespace-pre-wrap text-[0.9rem] leading-[1.7] text-[var(--wine)] [overflow-wrap:anywhere]">{signedText}</p>
+                        </div>
+                        <button className="btn btn-outline mt-5" type="button" onClick={handleCopySigned}>Copiar texto</button>
+                        {signedCopyStatus && <p className="m-0 mt-3 text-[0.85rem] text-[var(--muted)]" role="status">{signedCopyStatus}</p>}
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
+                <Reveal className="mt-8">
+                  <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8 lg:p-10 shadow-[0_20px_50px_-30px_rgba(59,31,37,0.35)]">
+                    <h2 className="text-[1.7rem] leading-[1.15]">Conversar sobre preços com a doutora</h2>
+                    <p className="m-0 mt-2 max-w-[56ch] text-[0.9rem] leading-[1.65] text-[var(--muted)]">Ficou com dúvida sobre valores, pacotes ou formas de pagamento? Fala direto com a doutora.</p>
+                    <div className="flex flex-wrap gap-3 mt-6">
+                      <a className="btn btn-dark" href={waLink("Olá! Vi o contrato e quero conversar sobre preços.")} target="_blank" rel="noopener">Falar sobre preços no WhatsApp</a>
+                    </div>
+                    <form className="mt-8 pt-6 border-t border-[var(--line)]" onSubmit={handlePriceMessageSubmit} noValidate>
+                      <h3 className="text-[1.3rem] leading-[1.15]">Deixar mensagem para a doutora</h3>
+                      <div className="field mt-5"><label htmlFor="price-message">Mensagem</label><textarea id="price-message" rows={4} maxLength={500} placeholder="Escreva sua dúvida sobre preços" value={priceMessage} onChange={(e) => setPriceMessage(e.target.value)} /></div>
+                      <button className="btn btn-dark mt-6" type="submit" disabled={priceBusy}>{priceBusy ? "Enviando…" : "Enviar mensagem"}</button>
+                      {priceStatus && <p className={`m-0 mt-4 text-[0.85rem] leading-[1.5] ${priceError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{priceStatus}</p>}
+                    </form>
+                  </div>
+                </Reveal>
+              </>
+              )}
+            </div>
+          </section>
+        )}
+
+        {page === "area" && (
+          <section className="py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+              {!currentUser ? (
+                <div className="max-w-[560px] mx-auto">
+                  <Reveal>
+                    <p className="eyebrow">Área da Clínica</p>
+                    <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Entrar na área da clínica</h1>
+                    <p className="mt-5 text-[0.92rem] leading-[1.65] text-[var(--muted)]">Primeiro acesso? Crie sua conta da clínica aqui. Guarde bem seu e-mail e senha.</p>
+                  </Reveal>
+                  <Reveal className="mt-8">
+                    <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-6 sm:p-8">
+                      <div className="grid grid-cols-2 gap-2 p-1 rounded-full bg-[var(--blush)]" role="tablist" aria-label="Entrar ou criar conta">
+                        <button type="button" role="tab" aria-selected={authTab === "login"} className={`h-11 rounded-full border-0 cursor-pointer text-[0.85rem] font-medium ${authTab === "login" ? "bg-[var(--wine)] text-[var(--porcelana)]" : "bg-transparent"}`} onClick={() => { setAuthTab("login"); setShowForgot(false); setAuthStatus(""); setAuthError(false); }}>Entrar</button>
+                        <button type="button" role="tab" aria-selected={authTab === "signup"} className={`h-11 rounded-full border-0 cursor-pointer text-[0.85rem] font-medium ${authTab === "signup" ? "bg-[var(--wine)] text-[var(--porcelana)]" : "bg-transparent"}`} onClick={() => { setAuthTab("signup"); setShowForgot(false); setAuthStatus(""); setAuthError(false); }}>Criar conta</button>
+                      </div>
+                      {showForgot ? (
+                        <div className="mt-6">
+                          <h2 className="text-[1.5rem] font-medium">{forgotStep === "reset" ? "Criar nova senha" : "Recuperar senha"}</h2>
+                          {forgotStep === "email" ? (
+                            <>
+                              <p className="m-0 mt-2 text-[0.85rem] leading-[1.6] text-[var(--muted)]">Informe o e-mail da sua conta. Vamos enviar uma mensagem para esse e-mail com o código para redefinir sua senha.</p>
+                              <form className="mt-5" onSubmit={handleForgotSubmit} noValidate>
+                                <div className="field"><label htmlFor="forgot-email">E-mail</label><input id="forgot-email" type="email" autoComplete="email" maxLength={120} placeholder="seu@email.com" required value={forgotEmail} onChange={(e) => setForgotEmail(e.target.value)} /></div>
+                                <button className="btn btn-dark w-full mt-8" type="submit" disabled={forgotBusy}>{forgotBusy ? "Enviando…" : "Enviar mensagem de redefinição"}</button>
+                              </form>
+                            </>
+                          ) : (
+                            <>
+                              <p className="m-0 mt-2 text-[0.85rem] leading-[1.6] text-[var(--muted)] [overflow-wrap:anywhere]">Enviamos uma mensagem para {forgotEmail} com o código para redefinir sua senha. Verifique sua caixa de entrada e também o spam.</p>
+                              <form className="mt-5" onSubmit={handleResetPasswordSubmit} noValidate>
+                                <div className="grid gap-6">
+                                  <div className="field"><label htmlFor="forgot-code">Código de 6 dígitos</label><input id="forgot-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" required value={forgotCodeInput} onChange={(e) => setForgotCodeInput(e.target.value.replace(/\D/g, "").slice(0, 6))} /></div>
+                                  <div className="field"><label htmlFor="forgot-new-password">Nova senha</label><input id="forgot-new-password" type="password" autoComplete="new-password" placeholder="Pelo menos 6 caracteres" required value={forgotNewPassword} onChange={(e) => setForgotNewPassword(e.target.value)} /></div>
+                                  <div className="field"><label htmlFor="forgot-confirm-password">Confirmar nova senha</label><input id="forgot-confirm-password" type="password" autoComplete="new-password" placeholder="Repita a nova senha" required value={forgotConfirmPassword} onChange={(e) => setForgotConfirmPassword(e.target.value)} /></div>
+                                </div>
+                                <button className="btn btn-dark w-full mt-8" type="submit" disabled={forgotBusy}>{forgotBusy ? "Salvando…" : "Redefinir senha"}</button>
+                                <button className="btn btn-outline w-full mt-3" type="button" onClick={handleResendForgotCode} disabled={forgotBusy}>{forgotBusy ? "Enviando…" : "Reenviar mensagem"}</button>
+                              </form>
+                            </>
+                          )}
+                          {forgotStatus && <p className={`m-0 mt-4 text-[0.85rem] leading-[1.5] ${forgotError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{forgotStatus}</p>}
+                          <button type="button" className="bg-transparent border-0 cursor-pointer p-0 mt-4 font-medium text-[var(--champagne)] underline underline-offset-4 text-[0.85rem]" onClick={handleBackToLogin}>Voltar para Entrar</button>
+                        </div>
+                      ) : authTab === "login" ? (
+                        <form className="mt-6" onSubmit={handleLogin} noValidate>
+                          <div className="grid gap-6">
+                            <div className="field"><label htmlFor="auth-email">E-mail</label><input id="auth-email" type="email" autoComplete="email" maxLength={120} placeholder="seu@email.com" required value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} /></div>
+                            <div className="field"><label htmlFor="auth-password">Senha</label><input id="auth-password" type="password" autoComplete="current-password" placeholder="Sua senha" required value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} /></div>
+                          </div>
+                          <div className="flex justify-end mt-3">
+                            <button type="button" className="bg-transparent border-0 cursor-pointer p-0 font-medium text-[var(--champagne)] underline underline-offset-4 text-[0.85rem]" onClick={() => { setShowForgot(true); setForgotEmail(authEmail); setForgotStep("email"); setForgotStatus(""); setForgotError(false); setAuthStatus(""); setAuthError(false); }}>Esqueci minha senha</button>
+                          </div>
+                          <button className="btn btn-dark w-full mt-8" type="submit" disabled={authBusy}>{authBusy ? "Entrando…" : "Entrar"}</button>
+                        </form>
+                      ) : (
+                        <form className="mt-6" onSubmit={handleCreateAccount} noValidate>
+                          <div className="grid gap-6">
+                            <div className="field"><label htmlFor="auth-name">Nome</label><input id="auth-name" autoComplete="name" maxLength={80} placeholder="Seu nome completo" required value={authName} onChange={(e) => setAuthName(e.target.value)} /></div>
+                            <div className="field"><label htmlFor="auth-birth">Data de nascimento *</label><input id="auth-birth" type="date" autoComplete="bday" required value={authBirthDate} onChange={(e) => setAuthBirthDate(e.target.value)} /></div>
+                            <div className="field"><label htmlFor="auth-email-signup">E-mail</label><input id="auth-email-signup" type="email" autoComplete="email" maxLength={120} placeholder="seu@email.com" required value={authEmail} onChange={(e) => setAuthEmail(e.target.value)} /></div>
+                            <div className="field"><label htmlFor="auth-password-signup">Senha</label><input id="auth-password-signup" type="password" autoComplete="new-password" placeholder="Pelo menos 6 caracteres" required value={authPassword} onChange={(e) => setAuthPassword(e.target.value)} /></div>
+                          </div>
+                          <button className="btn btn-dark w-full mt-8" type="submit" disabled={authBusy}>{authBusy ? "Criando…" : "Criar conta"}</button>
+                        </form>
+                      )}
+                      {authStatus && <p className={`m-0 mt-4 text-[0.85rem] leading-[1.5] ${authError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{authStatus}</p>}
+                      {authTab === "login" && <p className="m-0 mt-4 text-[0.85rem] text-[var(--muted)]">Primeiro acesso? <button type="button" className="bg-transparent border-0 cursor-pointer p-0 font-medium text-[var(--champagne)] underline underline-offset-4" onClick={() => setAuthTab("signup")}>Crie sua conta da clínica aqui.</button></p>}
+                    </div>
+                  </Reveal>
+                </div>
+              ) : (
+                <>
+                  <Reveal>
+                    <p className="eyebrow">Área da Clínica</p>
+                    <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)] [overflow-wrap:anywhere]">Olá, {currentUser.name}</h1>
+                    <p className="mt-3 text-[0.92rem] text-[var(--muted)] [overflow-wrap:anywhere]">Você está logada · {currentUser.email}</p>
+                    {authStatus && <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]" role="status">{authStatus}</p>}
+                    <div className="flex flex-wrap gap-3 mt-6">
+                      <button type="button" className="btn btn-outline !h-[44px]" onClick={() => reloadContactRecords()} disabled={requestsLoading}>{requestsLoading ? "Carregando…" : "Atualizar pedidos"}</button>
+                      <button type="button" className="btn btn-outline !h-[44px]" onClick={() => goTo("contrato")}>Ver contrato salvo</button>
+                      {isAdmin && <button type="button" className="btn btn-dark !h-[44px]" onClick={() => goTo("painel")}>Editar site e contrato</button>}
+                      <button type="button" className="btn btn-dark !h-[44px]" onClick={handleLogout}>Sair</button>
+                    </div>
+                  </Reveal>
+                  <Reveal className="mt-10">
+                    <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                      <p className="m-0 text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">Pedidos de contato salvos</p>
+                      {requestsError && <p className="m-0 mt-3 text-[0.85rem] text-[#8c3b44]" role="status">{requestsError}</p>}
+                      {contactRecords.length === 0 && !requestsError ? <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Nenhum pedido salvo ainda.</p> : (
+                        <ul className="list-none m-0 mt-4 p-0 grid gap-4">
+                          {contactRecords.map((r, i) => (
+                            <li key={`${r.createdAt}-${i}`} className="py-3 border-t border-[var(--line)] first:border-t-0 first:pt-0">
+                              <p className="m-0 font-medium [overflow-wrap:anywhere]">{r.name} · {r.treatment}</p>
+                              <p className="m-0 mt-1 text-[0.85rem] text-[var(--muted)] [overflow-wrap:anywhere]">WhatsApp: {r.phone}{r.email ? ` · E-mail: ${r.email}` : ""}{r.message ? ` · ${r.message}` : ""}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </Reveal>
+                  <Reveal className="mt-6">
+                    <div className="rounded-[24px] bg-[var(--blush)] border border-[var(--line)] p-5 sm:p-8">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div><p className="m-0 text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">Contrato salvo</p><p className="m-0 mt-2 serif text-[1.4rem] leading-tight">Prestação de serviços estéticos</p></div>
+                        <button type="button" className="btn btn-outline !h-[44px]" onClick={() => goTo("contrato")}>Abrir contrato</button>
+                      </div>
+                      <div className="mt-5 max-h-[320px] overflow-y-auto pr-1">
+                        <p className="m-0 whitespace-pre-wrap text-[0.9rem] leading-[1.7] text-[var(--wine)] [overflow-wrap:anywhere]">{contractText}</p>
+                      </div>
+                    </div>
+                  </Reveal>
+                  <Reveal className="mt-6">
+                    <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                      <div><p className="m-0 text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]">Cartão fidelidade</p><p className="m-0 mt-2 text-[1rem]">{stampCount} de 10 vistos marcados</p></div>
+                      <button type="button" className="btn btn-outline !h-[44px]" onClick={() => goTo("fidelidade")}>Ver cartão</button>
+                    </div>
+                  </Reveal>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+
+        {page === "painel" && (
+          <section className="py-[clamp(3rem,7vw,6rem)]">
+            <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+              {!isAdmin ? (
+                <div className="max-w-[620px] mx-auto text-center">
+                  <p className="eyebrow">Painel do Adm</p>
+                  <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Acesso restrito</h1>
+                  <p className="mt-5 text-[0.95rem] leading-[1.65] text-[var(--muted)]">Acesso restrito. Apenas a doutora / adm pode editar o site e o contrato.</p>
+                  <div className="flex flex-wrap justify-center gap-3 mt-8">
+                    <button type="button" className="btn btn-dark" onClick={() => goTo("area")}>Entrar</button>
+                    <button type="button" className="btn btn-outline" onClick={() => goTo("inicio")}>Voltar para o Início</button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <Reveal className="max-w-[60ch]">
+                    <p className="eyebrow">Painel do Adm</p>
+                    <h1 className="mt-4 text-[clamp(2rem,6.5vw,3.4rem)]">Painel do Adm</h1>
+                    <p className="mt-5 max-w-[56ch] text-[0.95rem] leading-[1.65] text-[var(--muted)]">Edite os textos, o contato, os tratamentos, a fidelidade e o aviso. Ao salvar, o site é atualizado na hora. {!settingsLoaded && "Carregando conteúdo salvo…"}</p>
+                    <div className="flex gap-2 mt-6" role="tablist" aria-label="Seções do painel">
+                      <button type="button" role="tab" aria-selected={painelTab === "geral"} className={`h-11 px-5 rounded-full border-0 cursor-pointer text-[0.85rem] font-medium ${painelTab === "geral" ? "bg-[var(--wine)] text-[var(--porcelana)]" : "bg-[var(--blush)]"}`} onClick={() => setPainelTab("geral")}>Geral</button>
+                      <button type="button" role="tab" aria-selected={painelTab === "contrato"} className={`h-11 px-5 rounded-full border-0 cursor-pointer text-[0.85rem] font-medium ${painelTab === "contrato" ? "bg-[var(--wine)] text-[var(--porcelana)]" : "bg-[var(--blush)]"}`} onClick={() => setPainelTab("contrato")}>Contrato</button>
+                    </div>
+                  </Reveal>
+                  {painelTab === "geral" ? (<form onSubmit={handleSavePanel} noValidate>
+                    <div className="grid gap-8 mt-10">
+                      <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                        <h2 className="text-[1.7rem] leading-[1.15]">Textos do site</h2>
+                        <div className="grid gap-6 mt-6">
+                          <div className="field"><label htmlFor="panel-hero-title">Título do hero</label><input id="panel-hero-title" maxLength={120} value={panelDraft.heroTitle} onChange={(e) => updatePanel("heroTitle", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-hero-highlight">Trecho em destaque no título</label><input id="panel-hero-highlight" maxLength={60} placeholder="Ex.: beleza natural" value={panelDraft.heroHighlight} onChange={(e) => updatePanel("heroHighlight", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-hero-subtitle">Subtítulo do hero</label><textarea id="panel-hero-subtitle" rows={3} maxLength={300} value={panelDraft.heroSubtitle} onChange={(e) => updatePanel("heroSubtitle", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-about-1">Texto Sobre — primeiro parágrafo</label><textarea id="panel-about-1" rows={3} maxLength={500} value={panelDraft.aboutText1} onChange={(e) => updatePanel("aboutText1", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-about-2">Texto Sobre — segundo parágrafo</label><textarea id="panel-about-2" rows={3} maxLength={500} value={panelDraft.aboutText2} onChange={(e) => updatePanel("aboutText2", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-quote">Frase de destaque / quote</label><textarea id="panel-quote" rows={2} maxLength={200} value={panelDraft.quote} onChange={(e) => updatePanel("quote", e.target.value)} /></div>
+                        </div>
+                      </div>
+
+                      <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                        <h2 className="text-[1.7rem] leading-[1.15]">Contato</h2>
+                        <div className="grid sm:grid-cols-2 gap-6 mt-6">
+                          <div className="field"><label htmlFor="panel-phone-display">WhatsApp (como aparece no site)</label><input id="panel-phone-display" maxLength={30} placeholder="(11) 95359-3931" value={panelDraft.contact.phoneDisplay} onChange={(e) => updatePanelContact("phoneDisplay", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-phone">WhatsApp (só números, com DDD e 55)</label><input id="panel-phone" inputMode="numeric" maxLength={20} placeholder="5511953593931" value={panelDraft.contact.phone} onChange={(e) => updatePanelContact("phone", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-email">E-mail</label><input id="panel-email" type="email" maxLength={120} value={panelDraft.contact.email} onChange={(e) => updatePanelContact("email", e.target.value)} /></div>
+                          <div className="field"><label htmlFor="panel-address">Endereço</label><input id="panel-address" maxLength={160} value={panelDraft.contact.address} onChange={(e) => updatePanelContact("address", e.target.value)} /></div>
+                          <div className="field sm:col-span-2"><label htmlFor="panel-hours">Horário</label><input id="panel-hours" maxLength={80} value={panelDraft.contact.hours} onChange={(e) => updatePanelContact("hours", e.target.value)} /></div>
+                        </div>
+                      </div>
+
+                      <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                        <div className="flex flex-wrap items-start justify-between gap-4"><h2 className="text-[1.7rem] leading-[1.15]">Tratamentos</h2><button type="button" className="btn btn-outline !h-[44px]" onClick={addPanelTreatment}>Adicionar tratamento</button></div>
+                        <div className="grid gap-6 mt-6">
+                          {panelDraft.treatments.map((t, idx) => (
+                            <div key={t.id} className="rounded-[20px] border border-[var(--line)] p-4 sm:p-5">
+                              <div className="flex items-center justify-between gap-3"><p className="m-0 font-medium [overflow-wrap:anywhere]">Tratamento {idx + 1}</p>{panelDraft.treatments.length > 1 && <button type="button" className="bg-transparent border-0 cursor-pointer p-1 font-medium text-[#8c3b44] underline underline-offset-4 text-[0.85rem]" onClick={() => removePanelTreatment(idx)}>Excluir tratamento</button>}</div>
+                              <div className="grid sm:grid-cols-2 gap-6 mt-4">
+                                <div className="field"><label htmlFor={`panel-t-name-${idx}`}>Nome</label><input id={`panel-t-name-${idx}`} maxLength={80} value={t.name} onChange={(e) => updatePanelTreatment(idx, "name", e.target.value)} /></div>
+                                <div className="field"><label htmlFor={`panel-t-price-${idx}`}>Valor</label><input id={`panel-t-price-${idx}`} maxLength={80} placeholder="Valor definido na avaliação ou valor fixo" value={t.priceLabel} onChange={(e) => updatePanelTreatment(idx, "priceLabel", e.target.value)} /></div>
+                                <div className="field sm:col-span-2"><label htmlFor={`panel-t-desc-${idx}`}>Descrição</label><textarea id={`panel-t-desc-${idx}`} rows={3} maxLength={400} value={t.desc} onChange={(e) => updatePanelTreatment(idx, "desc", e.target.value)} /></div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                        <div className="flex flex-wrap items-start justify-between gap-4"><h2 className="text-[1.7rem] leading-[1.15]">Fidelidade — tratamentos e vistos das pacientes</h2><button type="button" className="btn btn-outline !h-[44px]" onClick={() => reloadLoyaltyEntries()}>Atualizar histórico</button></div>
+                        <p className="m-0 mt-2 text-[0.9rem] leading-[1.6] text-[var(--muted)]">Regra: 1 tratamento feito = 1 visto. O visto só é preenchido quando a paciente registra o tratamento feito. Confirme um visto para validar o registro ou desfaça caso a paciente registre errado.</p>
+                        {loyaltyAdminStatus && <p className="m-0 mt-4 text-[0.85rem] text-[var(--muted)]" role="status">{loyaltyAdminStatus}</p>}
+                        {loyaltyEntries.length === 0 ? <p className="m-0 mt-4 text-[0.9rem] text-[var(--muted)]">Nenhum tratamento registrado ainda.</p> : (
+                          <ul className="list-none m-0 mt-4 p-0 grid gap-4">
+                            {loyaltyEntries.map((r: any) => (
+                              <li key={String(r.id)} className="py-3 border-t border-[var(--line)] first:border-t-0 first:pt-0">
+                                <p className="m-0 font-medium [overflow-wrap:anywhere]">Visto {r.value?.stampNumber} - {String(r.value?.treatment || "")} - {r.value?.date ? formatDateBr(String(r.value.date)) : ""}</p>
+                                <p className="m-0 mt-1 text-[0.85rem] text-[var(--muted)] [overflow-wrap:anywhere]">{String(r.value?.patientName || "Paciente")}{r.value?.patientEmail ? ` · ${r.value.patientEmail}` : ""} · {r.value?.status === "confirmado" ? "Confirmado" : "Registrado"}</p>
+                                <div className="flex flex-wrap gap-2 mt-3">
+                                  <button type="button" className="btn btn-outline !h-[40px] !px-4 !text-[0.8rem]" onClick={() => handleConfirmLoyaltyEntry(r)} disabled={loyaltyAdminBusy || r.value?.status === "confirmado"}>{r.value?.status === "confirmado" ? "Já confirmado" : "Confirmar visto"}</button>
+                                  <button type="button" className="btn btn-outline !h-[40px] !px-4 !text-[0.8rem]" onClick={() => handleUndoLoyaltyEntry(r)} disabled={loyaltyAdminBusy}>Desfazer visto</button>
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                        <h2 className="text-[1.7rem] leading-[1.15]">Aviso / banner</h2>
+                        <p className="m-0 mt-2 text-[0.9rem] leading-[1.6] text-[var(--muted)]">Quando preenchido, aparece no topo do Início. Deixe em branco para não mostrar nada.</p>
+                        <div className="field mt-6"><label htmlFor="panel-notice">Aviso em destaque</label><textarea id="panel-notice" rows={2} maxLength={200} placeholder="Ex.: Agenda de dezembro aberta" value={panelDraft.notice} onChange={(e) => updatePanel("notice", e.target.value)} /></div>
+                        <button type="button" className="btn btn-outline !h-[44px] mt-4" onClick={() => { setPanelDraft((prev) => ({ ...prev, notice: "" })); setPanelStatus("Aviso limpo. Salve para aplicar no site."); setPanelError(false); }}>Limpar aviso</button>
+                      </div>
+
+                    </div>
+
+                    <div className="flex flex-wrap gap-3 mt-8">
+                      <button className="btn btn-dark" type="submit" disabled={panelBusy}>{panelBusy ? "Salvando…" : "Salvar alterações"}</button>
+                      <button className="btn btn-outline" type="button" onClick={handleRestorePanel} disabled={panelBusy}>Restaurar padrão</button>
+                      <button className="btn btn-outline" type="button" onClick={() => goTo("inicio")}>Ver site</button>
+                    </div>
+                    {panelStatus && <p className={`m-0 mt-4 text-[0.9rem] leading-[1.5] ${panelError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{panelStatus}</p>}
+                  </form>) : (
+                  <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                    <h2 className="text-[1.7rem] leading-[1.15]">Contrato</h2>
+                    <p className="m-0 mt-2 text-[0.9rem] leading-[1.6] text-[var(--muted)]">Só você (doutora/adm) pode editar o contrato. Clientes só leem e assinam.</p>
+                    <form onSubmit={handleSaveBaseContract} className="mt-6">
+                      <label className="block text-[0.62rem] uppercase tracking-[0.16em] text-[var(--muted)]" htmlFor="panel-contract-text">Texto oficial do contrato</label>
+                      <textarea id="panel-contract-text" className="mt-3 w-full min-h-[420px] rounded-[16px] border border-[var(--line)] bg-white p-4 sm:p-5 text-[0.92rem] leading-[1.7] text-[var(--wine)] outline-none focus:border-[var(--champagne)] [overflow-wrap:anywhere]" value={contractDraft} onChange={(e) => setContractDraft(e.target.value)} disabled={contractBusy} />
+                      <p className="mt-2 text-[0.8rem] text-[var(--muted)]">{contractDraft.length} caracteres · Ao salvar, o texto novo aparece na hora para todo mundo na página Contrato.</p>
+                      <div className="flex flex-wrap gap-3 mt-5">
+                        <button className="btn btn-dark" type="submit" disabled={contractBusy}>{contractBusy ? "Salvando…" : "Salvar texto do contrato"}</button>
+                        <button className="btn btn-outline" type="button" onClick={handleRestoreModel} disabled={contractBusy}>Restaurar modelo</button>
+                        <button className="btn btn-outline" type="button" onClick={() => goTo("contrato")}>Ver página Contrato</button>
+                      </div>
+                      {contractStatus && <p className={`m-0 mt-4 text-[0.85rem] leading-[1.5] ${contractStatusError ? "text-[#8c3b44]" : "text-[var(--muted)]"}`} role="status">{contractStatus}</p>}
+                    </form>
+                  </div>
+                  )}
+
+                  <div className="grid gap-8 mt-10">
+                    <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                      <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-[1.7rem] leading-[1.15]">Pedidos de contato salvos</h2><button type="button" className="btn btn-outline !h-[44px]" onClick={() => reloadContactRecords()} disabled={requestsLoading}>{requestsLoading ? "Carregando…" : "Atualizar pedidos"}</button></div>
+                      {requestsError && <p className="m-0 mt-3 text-[0.85rem] text-[#8c3b44]" role="status">{requestsError}</p>}
+                      {contactRecords.length === 0 && !requestsError ? <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Nenhum pedido salvo ainda.</p> : (
+                        <ul className="list-none m-0 mt-4 p-0 grid gap-4">
+                          {contactRecords.map((r, i) => (
+                            <li key={`${r.createdAt}-${i}`} className="py-3 border-t border-[var(--line)] first:border-t-0 first:pt-0">
+                              <p className="m-0 font-medium [overflow-wrap:anywhere]">{r.name} · {r.treatment}</p>
+                              <p className="m-0 mt-1 text-[0.85rem] text-[var(--muted)] [overflow-wrap:anywhere]">WhatsApp: {r.phone}{r.email ? ` · E-mail: ${r.email}` : ""}{r.message ? ` · ${r.message}` : ""}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                      <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-[1.7rem] leading-[1.15]">Contratos assinados salvos</h2><button type="button" className="btn btn-outline !h-[44px]" onClick={() => reloadSignedContracts()}>Atualizar contratos</button></div>
+                      {signedContracts.length === 0 ? <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Nenhum contrato assinado salvo ainda.</p> : (
+                        <ul className="list-none m-0 mt-4 p-0 grid gap-4">
+                          {signedContracts.map((r: any, i: number) => (
+                            <li key={`${r.id}-${i}`} className="py-3 border-t border-[var(--line)] first:border-t-0 first:pt-0">
+                              <p className="m-0 font-medium [overflow-wrap:anywhere]">{String(r.value?.name || "Contrato assinado")}{r.value?.signedAt ? ` · ${new Date(r.value.signedAt).toLocaleDateString("pt-BR")}` : ""}</p>
+                              <p className="m-0 mt-1 text-[0.85rem] text-[var(--muted)] [overflow-wrap:anywhere]">{r.value?.email ? `E-mail: ${r.value.email} · ` : ""}{r.value?.cpf ? `CPF: ${r.value.cpf}` : ""}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    <div className="rounded-[24px] bg-[var(--cream)] border border-[var(--line)] p-5 sm:p-8">
+                      <div className="flex flex-wrap items-center justify-between gap-4"><h2 className="text-[1.7rem] leading-[1.15]">Mensagens sobre preços</h2><button type="button" className="btn btn-outline !h-[44px]" onClick={() => reloadPriceMessages()}>Atualizar mensagens</button></div>
+                      {priceMessages.length === 0 ? <p className="m-0 mt-3 text-[0.9rem] text-[var(--muted)]">Nenhuma mensagem sobre preços ainda.</p> : (
+                        <ul className="list-none m-0 mt-4 p-0 grid gap-4">
+                          {priceMessages.map((r: any, i: number) => (
+                            <li key={`${r.id}-${i}`} className="py-3 border-t border-[var(--line)] first:border-t-0 first:pt-0">
+                              <p className="m-0 font-medium [overflow-wrap:anywhere]">{String(r.value?.name || "Cliente")}{r.value?.createdAt ? ` · ${new Date(r.value.createdAt).toLocaleDateString("pt-BR")}` : ""}</p>
+                              <p className="m-0 mt-1 text-[0.85rem] text-[var(--muted)] [overflow-wrap:anywhere]">{r.value?.email ? `E-mail: ${r.value.email}` : ""}</p>
+                              <p className="m-0 mt-1 text-[0.92rem] leading-[1.6] [overflow-wrap:anywhere]">{String(r.value?.message || "")}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+      </main>
+
+      <footer className="overflow-x-clip bg-[var(--wine)] text-[var(--porcelana)] pt-[clamp(3rem,7vw,5rem)]">
+        <div className="mx-auto max-w-[1300px] px-5 sm:px-8 lg:px-16">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5"><p className="flex items-center gap-2.5 serif text-[1.5rem] font-medium m-0"><span className="w-1.5 h-1.5 bg-[var(--champagne)] rotate-45 shrink-0" aria-hidden="true" /> Estética Francieli</p><p className="mt-4 max-w-[36ch] text-[0.85rem] leading-[1.7] text-[rgba(247,240,236,0.8)]">Realçando sua beleza natural com segurança, tecnologia e muito carinho. Sua autoestima em primeiro lugar.</p></div>
+            <div className="lg:col-start-7 lg:col-span-3"><p className="m-0 text-[0.6rem] uppercase tracking-[0.16em] text-[var(--champagne)]">Páginas</p><ul className="list-none m-0 mt-4 p-0 grid gap-2 text-[0.85rem] leading-[1.6] text-[rgba(247,240,236,0.8)]">{PAGES.map((p) => <li key={p.id}><button type="button" className="bg-transparent border-0 cursor-pointer p-0 text-left text-[rgba(247,240,236,0.8)] hover:text-[var(--champagne)] text-[0.85rem]" onClick={() => goTo(p.id)}>{p.label}</button></li>)}</ul></div>
+            <div className="lg:col-span-2"><p className="m-0 text-[0.6rem] uppercase tracking-[0.16em] text-[var(--champagne)]">Contato</p><ul className="list-none m-0 mt-4 p-0 grid gap-2 text-[0.85rem] leading-[1.6] text-[rgba(247,240,236,0.8)]"><li><a className="hover:text-[var(--champagne)]" href={waLink(DEFAULT_MESSAGE)} target="_blank" rel="noopener">{contact.phoneDisplay}</a></li><li><a className="hover:text-[var(--champagne)] [overflow-wrap:anywhere]" href={mailtoLink}>{contact.email}</a></li></ul></div>
+            <div className="lg:col-span-2"><p className="m-0 text-[0.6rem] uppercase tracking-[0.16em] text-[var(--champagne)]">Clínica</p><ul className="list-none m-0 mt-4 p-0 grid gap-2 text-[0.85rem] leading-[1.6] text-[rgba(247,240,236,0.8)]"><li>{contact.address}</li><li>{contact.hours}</li></ul></div>
+          </div>
+          <p className="wordmark mt-12 lg:mt-16 mb-0">Estética Francieli</p>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-6 border-t border-[rgba(247,240,236,0.12)]">
+            <p className="m-0 text-[0.7rem] text-[var(--rose-muted)]">© {new Date().getFullYear()} Estética Francieli. Todos os direitos reservados.</p>
+            {currentUser ? (
+              <span className="flex flex-wrap items-center gap-3 text-[0.8rem]"><span className="[overflow-wrap:anywhere]">Olá, {currentUser.name}</span><button type="button" className="bg-transparent border-0 cursor-pointer underline underline-offset-4 text-[var(--porcelana)] p-0" onClick={handleLogout}>Sair</button></span>
+            ) : (
+              <button type="button" className="bg-transparent border-0 cursor-pointer underline underline-offset-4 text-[var(--porcelana)] p-0 self-start sm:self-auto text-[0.8rem]" onClick={() => goTo("area")}>Entrar</button>
+            )}
+          </div>
+        </div>
+      </footer>
+
+      <a className="fixed right-5 bottom-5 z-[90] grid place-items-center w-14 h-14 rounded-full bg-[var(--wine)] text-[var(--porcelana)] shadow-[0_16px_30px_-12px_rgba(59,31,37,0.6)] hover:bg-[var(--champagne)] hover:-translate-y-0.5 transition-all" href={waLink(DEFAULT_MESSAGE)} aria-label="Falar no WhatsApp" target="_blank" rel="noopener"><MessageCircle className="w-[26px] h-[26px]" /></a>
+    </div>
+  );
+}
+
 </html>
